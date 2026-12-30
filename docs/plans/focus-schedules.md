@@ -4,7 +4,7 @@
 
 ## What exists today
 - **Sleep mode** (ADR 0014) is one weekly window (start, end, weekdays) in `SleepSettings`.
-- While it runs, every picked app is shielded, even at its unlock times. Post mode can't start, and a running session ends. Social Rewind's filtered browser closes (`BrowserAccess.sleep`).
+- While it runs, every picked app is shielded, even at its unlock times. Post mode can't start, and a running session ends. Unslop's filtered browser closes (`BrowserAccess.sleep`).
 - `LockPolicy` precedence: sleep > temporary unlock (post mode, sign-in) > unlock window > locked.
 - Turning it off, shortening it, dropping a day or moving it needs the settings PIN (`SettingsLock.sleep`: any minute of the week it no longer covers). Turning it on or lengthening it is free.
 - `ActivityPlan` gives it repeating `DeviceActivity` activities: one daily activity if it runs every day, otherwise one per weekday. All repeating activities share a budget of 16.
@@ -14,10 +14,10 @@
 2. **Every schedule locks the platforms the same way** (decided), as sleep mode does today:
    - every platform's picked app;
    - post mode, which can't start, and a running session ends;
-   - Social Rewind's filtered view of every platform.
+   - Unslop's filtered view of every platform.
    - Schedules may overlap: something is locked if any running schedule covers it.
 3. **Extra apps per schedule** (decided). Each schedule can also lock any other apps, app categories (e.g. Games) or websites, picked with Apple's app picker (`FamilyActivityPicker`).
-   - Social Rewind only gets opaque tokens and never learns which apps were picked.
+   - Unslop only gets opaque tokens and never learns which apps were picked.
    - The platforms are always included and can't be left out of a schedule.
 4. **Sleep mode becomes a schedule** (decided). Existing `SleepSettings` migrate to a schedule named "Sleep", keeping its on/off state. The Sleep tab becomes **Focus**.
 5. **PIN for a short break** (decided).
@@ -34,8 +34,8 @@
 
 ## Design
 
-### RewindCore
-- `FocusSchedule`: `id` (UUID), `name`, `window: WeeklyWindow`, `enabled`. Extra apps aren't in RewindCore, since tokens are FamilyControls types. They're saved in `SharedStore` per schedule id, like a platform's selection. `FocusSettings`: `[FocusSchedule]` plus `breakMinutes` (15).
+### UnslopCore
+- `FocusSchedule`: `id` (UUID), `name`, `window: WeeklyWindow`, `enabled`. Extra apps aren't in UnslopCore, since tokens are FamilyControls types. They're saved in `SharedStore` per schedule id, like a platform's selection. `FocusSettings`: `[FocusSchedule]` plus `breakMinutes` (15).
   - It decodes tolerantly. If there's no focus data but there is old `SleepSettings`, it migrates once to a "Sleep" schedule.
   - `interval(containing:)` returns the running session: the union of overlapping schedules, ending at the last of their ends. `running(at:)` lists which are running, for copy ("Work until 5:00 PM").
 - `LockPolicy`:
@@ -57,7 +57,7 @@
 - During a break, the extra apps come off and the platforms' apps stay on.
 - A break pauses the whole session, every overlapping schedule included.
 - ManagedSettings shields at most **50 apps** per store. The picker warns when the platforms and every schedule's extra apps would go over that. Categories don't count toward it.
-- On an extra app, the lock screen says "Locked by Work until 5:00 PM" with "Close" and "Take a break". There's no "Open in Social Rewind", since there's no filtered view.
+- On an extra app, the lock screen says "Locked by Work until 5:00 PM" with "Close" and "Take a break". There's no "Open in Unslop", since there's no filtered view.
 
 ### App
 - The **Focus tab**:
@@ -66,7 +66,7 @@
   - a schedule screen for name, days, time and "Also lock" (Apple's picker, showing "3 apps, 1 category"), plus Delete (needs the PIN);
   - the explanation card says what a schedule locks and how breaks work.
 - **Home:** a pill such as "Work until 5:00 PM" and a "Use PIN" button while a schedule runs, then "Break · 12 min left".
-- **Shield:** the subtitle names the schedule. The second button says "Take a break". It opens Social Rewind through the existing handoff, where the PIN is asked for.
+- **Shield:** the subtitle names the schedule. The second button says "Take a break". It opens Unslop through the existing handoff, where the PIN is asked for.
 - **Blocked screen in the filtered view:** "Work until 5:00 PM" with "Use PIN".
 - **Notifications:** a minute before a break ends.
 
@@ -76,7 +76,7 @@
 - The roadmap.
 
 ## Steps (one branch, one PR)
-1. RewindCore: `FocusSchedule`/`FocusSettings` with migration, the policy, `SettingsLock` (including removed-token checks over any `Hashable`) and `ActivityPlan` changes, and tests.
+1. UnslopCore: `FocusSchedule`/`FocusSettings` with migration, the policy, `SettingsLock` (including removed-token checks over any `Hashable`) and `ActivityPlan` changes, and tests.
 2. Store and model: replace `sleep` with `focus`, add breaks and the notification.
 3. UI: the Focus tab, schedule form with the extra-apps picker, Home, the blocked screen, then the shield copy and action for platforms and extra apps.
 4. Docs, then a TestFlight build.

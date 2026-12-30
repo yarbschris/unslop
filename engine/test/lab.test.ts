@@ -21,7 +21,7 @@ describe("Safari lab snippet", () => {
     const table = vi.spyOn(console, "table").mockImplementation(() => {});
     new Function(snippet)();
     await flush();
-    const rows = (window as unknown as { SocialRewindLab: { report(): Array<{ rule: string; matches: unknown }> } }).SocialRewindLab.report();
+    const rows = (window as unknown as { UnslopLab: { report(): Array<{ rule: string; matches: unknown }> } }).UnslopLab.report();
     expect(rows.find((r) => r.rule === "blockAds.dom0")?.matches).toBe(1);
     expect(rows.every((r) => r.matches !== "INVALID")).toBe(true);
     expect(table).toHaveBeenCalled();
@@ -44,12 +44,12 @@ describe("Safari lab helpers", () => {
   it("inspect() prints structure without text content or usernames", async () => {
     document.documentElement.innerHTML =
       '<head></head><body><main><div role="list"><div role="button" aria-label="Story by alice.b, seen"><a href="/alice/" aria-label="alice"><span>Suggested for you</span></a></div></div></main></body>';
-    (window as unknown as { __socialRewindLab?: boolean }).__socialRewindLab = false;
+    (window as unknown as { __unslopLab?: boolean }).__unslopLab = false;
     const snippet: string = await makeSnippet(loadPack("instagram"));
     const lines: string[] = [];
     const log = vi.spyOn(console, "log").mockImplementation((...a: unknown[]) => void lines.push(a.join(" ")));
     new Function(snippet)();
-    const lab = (window as unknown as { SocialRewindLab: { inspect(t: string): number } }).SocialRewindLab;
+    const lab = (window as unknown as { UnslopLab: { inspect(t: string): number } }).UnslopLab;
     expect(lab.inspect("Suggested for you")).toBe(1);
     const out = lines.join("\n");
     expect(out).toContain('a[aria-label="<w>"][href~"/<user>/"]');
@@ -63,11 +63,11 @@ describe("Safari lab helpers", () => {
     document.documentElement.innerHTML =
       '<head></head><body><main><div id="w"><div role="presentation"><ul data-x><li><div role="button" aria-label="Note by alice"></div></li></ul></div>' +
       '<div role="button" aria-label="Scroll right"><svg aria-label="Chevron"></svg></div></div></main></body>';
-    (window as unknown as { __socialRewindLab?: boolean }).__socialRewindLab = false;
+    (window as unknown as { __unslopLab?: boolean }).__unslopLab = false;
     new Function(await makeSnippet(loadPack("instagram")))();
     const lines: string[] = [];
     const log = vi.spyOn(console, "log").mockImplementation((...a: unknown[]) => void lines.push(a.join(" ")));
-    const lab = (window as unknown as { SocialRewindLab: { tree(s: string, up?: number): number } }).SocialRewindLab;
+    const lab = (window as unknown as { UnslopLab: { tree(s: string, up?: number): number } }).UnslopLab;
     expect(lab.tree("ul[data-x]", 2)).toBeGreaterThan(4);
     const out = lines.join("\n");
     expect(out).toMatch(/ul \(1 children\)\s+◀/);
@@ -81,13 +81,13 @@ describe("Safari lab helpers", () => {
 describe("Safari lab event log", () => {
   it("masks handles in logged paths", async () => {
     delete (window as unknown as { webkit?: unknown }).webkit;
-    (window as unknown as { __socialRewindLab?: boolean }).__socialRewindLab = false;
+    (window as unknown as { __unslopLab?: boolean }).__unslopLab = false;
     new Function(await makeSnippet(loadPack("instagram")))();
     const lines: string[] = [];
     const log = vi.spyOn(console, "log").mockImplementation((...a: unknown[]) => void lines.push(JSON.stringify(a)));
-    const wk = (window as unknown as { webkit: { messageHandlers: { socialRewind: { postMessage(e: unknown): void } } } }).webkit;
-    wk.messageHandlers.socialRewind.postMessage({ type: "routeBlocked", path: "/alice.b/", reason: "mode:dmsOnly", redirectedTo: "/direct/inbox/" });
-    wk.messageHandlers.socialRewind.postMessage({ type: "routeBlocked", path: "/alice.b/p/XYZ/", reason: "r" });
+    const wk = (window as unknown as { webkit: { messageHandlers: { unslop: { postMessage(e: unknown): void } } } }).webkit;
+    wk.messageHandlers.unslop.postMessage({ type: "routeBlocked", path: "/alice.b/", reason: "mode:dmsOnly", redirectedTo: "/direct/inbox/" });
+    wk.messageHandlers.unslop.postMessage({ type: "routeBlocked", path: "/alice.b/p/XYZ/", reason: "r" });
     const out = lines.join("\n");
     expect(out).toContain('"path":"/<user>/"');
     expect(out).toContain('"redirectedTo":"/direct/inbox/"');
@@ -101,17 +101,17 @@ describe("Safari lab feed helpers", () => {
   it("feedTail() lists the last posts and collapse() toggles the zero-height style", async () => {
     document.documentElement.innerHTML =
       '<head></head><body><main><article><a href="/p/A/">a</a></article><article><span>Sponsored</span><a href="/p/B/">b</a></article></main></body>';
-    (window as unknown as { __socialRewindLab?: boolean }).__socialRewindLab = false;
+    (window as unknown as { __unslopLab?: boolean }).__unslopLab = false;
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     const table = vi.spyOn(console, "table").mockImplementation(() => {});
     new Function(await makeSnippet(loadPack("instagram"), { hide: true }))();
     await flush();
-    const lab = (window as unknown as { SocialRewindLab: { feedTail(): Array<{ hiddenBy: string }>; collapse(on?: boolean): void } }).SocialRewindLab;
+    const lab = (window as unknown as { UnslopLab: { feedTail(): Array<{ hiddenBy: string }>; collapse(on?: boolean): void } }).UnslopLab;
     expect(lab.feedTail().map((r) => r.hiddenBy)).toEqual(["(shown)", "blockAds.dom0"]);
     lab.collapse();
-    expect(document.getElementById("social-rewind-lab-collapse")!.textContent).toContain("height: 0");
+    expect(document.getElementById("unslop-lab-collapse")!.textContent).toContain("height: 0");
     lab.collapse(false);
-    expect(document.getElementById("social-rewind-lab-collapse")).toBeNull();
+    expect(document.getElementById("unslop-lab-collapse")).toBeNull();
     log.mockRestore();
     table.mockRestore();
   });

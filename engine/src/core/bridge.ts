@@ -1,8 +1,8 @@
 import type { BridgeEvent } from "./types";
 
 interface WebkitHost {
-  webkit?: { messageHandlers?: { socialRewind?: { postMessage(msg: unknown): void } } };
-  SocialRewindAndroid?: { postMessage(json: string): void };
+  webkit?: { messageHandlers?: { unslop?: { postMessage(msg: unknown): void } } };
+  UnslopAndroid?: { postMessage(json: string): void };
 }
 
 type Listener = (event: BridgeEvent) => void;
@@ -13,10 +13,10 @@ export function send(event: BridgeEvent): void {
   for (const l of testListeners) l(event);
   try {
     const w = globalThis as unknown as WebkitHost;
-    if (w.webkit?.messageHandlers?.socialRewind) {
-      w.webkit.messageHandlers.socialRewind.postMessage(event);
-    } else if (w.SocialRewindAndroid) {
-      w.SocialRewindAndroid.postMessage(JSON.stringify(event));
+    if (w.webkit?.messageHandlers?.unslop) {
+      w.webkit.messageHandlers.unslop.postMessage(event);
+    } else if (w.UnslopAndroid) {
+      w.UnslopAndroid.postMessage(JSON.stringify(event));
     }
   } catch {
     // Native side unavailable; nothing useful to do.

@@ -1,17 +1,18 @@
 import CoreGraphics
 import UIKit
 
-/// The Social Rewind mark ("Frame"): crop marks around two rewind chevrons. You choose what's in
-/// the picture. Drawn in a 1024 × 1024 space, the app icon's size, and scaled to any rect.
+/// The Unslop mark ("Frame"): crop marks around one focus dot. You choose what's in the
+/// picture, and nothing else. Drawn in a 1024 × 1024 space, the app icon's size, and scaled to any rect.
 /// `scripts/make-app-icon.swift` draws the same shapes for the app icon; keep the two in step.
 enum BrandMark {
     static let canvas: CGFloat = 1024
     static let ground = UIColor(red: 0x2F / 255, green: 0x4B / 255, blue: 0xD8 / 255, alpha: 1) // accent
     static let mark = UIColor(red: 0xF4 / 255, green: 0xF3 / 255, blue: 0xEF / 255, alpha: 1)   // cream
 
-    /// Stroke width of the crop marks, and of the chevrons' rounding, in canvas units.
+    /// Stroke width of the crop marks, in canvas units.
     static let cornerStroke: CGFloat = 56
-    static let chevronRounding: CGFloat = 40
+    /// Radius of the focus dot, in canvas units.
+    static let dotRadius: CGFloat = 84
 
     /// The four crop marks, as open paths to stroke.
     static func corners(scale s: CGFloat, origin o: CGPoint = .zero) -> CGPath {
@@ -28,17 +29,11 @@ enum BrandMark {
         return p
     }
 
-    /// The two left-pointing chevrons, as closed paths to fill and stroke (the stroke rounds them).
-    static func chevrons(scale s: CGFloat, origin o: CGPoint = .zero) -> CGPath {
-        let p = CGMutablePath()
-        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: o.x + x * s, y: o.y + y * s) }
-        for tip in [CGFloat(360), 486] {
-            p.move(to: pt(tip, 512))
-            p.addLine(to: pt(tip + 140, 414))
-            p.addLine(to: pt(tip + 140, 610))
-            p.closeSubpath()
-        }
-        return p
+    /// The focus dot in the centre, as a closed path to fill.
+    static func dot(scale s: CGFloat, origin o: CGPoint = .zero) -> CGPath {
+        let r = dotRadius * s
+        return CGPath(ellipseIn: CGRect(x: o.x + 512 * s - r, y: o.y + 512 * s - r, width: 2 * r, height: 2 * r),
+                      transform: nil)
     }
 
     /// Draws the mark into `rect` (square), optionally on its ground.
@@ -56,9 +51,8 @@ enum BrandMark {
         ctx.setLineWidth(cornerStroke * s)
         ctx.addPath(corners(scale: s, origin: origin))
         ctx.strokePath()
-        ctx.setLineWidth(chevronRounding * s)
-        ctx.addPath(chevrons(scale: s, origin: origin))
-        ctx.drawPath(using: .fillStroke)
+        ctx.addPath(dot(scale: s, origin: origin))
+        ctx.fillPath()
     }
 
     /// The mark on its blue ground with rounded corners, like the app icon, at `side` points.

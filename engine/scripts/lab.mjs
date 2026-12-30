@@ -1,7 +1,7 @@
 // Safari "lab": build a single snippet to paste into Safari's Web Inspector console
 // on instagram.com (in Responsive Design Mode as an iPhone). It runs both engine
 // bundles in debug mode, so rules outline what they'd hide instead of hiding it,
-// and adds SocialRewindLab.report() to show which rules match the live page.
+// and adds UnslopLab.report() to show which rules match the live page.
 //
 //   pnpm lab                      # every available feature except "Hide feed", outlines only
 //   pnpm lab -- --all             # include "Hide feed" (outlines every post on Home)
@@ -142,7 +142,7 @@ function labRuntime(config, KNOWN_SEGMENTS) {
         }
         chains.push(chain);
       }
-      if (!chains.length) console.log(`[Social Rewind lab] no text node equal to ${JSON.stringify(text)}`);
+      if (!chains.length) console.log(`[Unslop lab] no text node equal to ${JSON.stringify(text)}`);
       chains.slice(0, 5).forEach((c, i) =>
         console.log(`#${i + 1} of ${chains.length}: innermost first\n` + c.map((s, j) => "  ".repeat(j) + s).join("\n")),
       );
@@ -154,7 +154,7 @@ function labRuntime(config, KNOWN_SEGMENTS) {
       try {
         els = [...document.querySelectorAll(selector)];
       } catch {
-        console.log(`[Social Rewind lab] invalid selector ${selector}`);
+        console.log(`[Unslop lab] invalid selector ${selector}`);
         return 0;
       }
       els.slice(0, n).forEach((el, i) => {
@@ -162,7 +162,7 @@ function labRuntime(config, KNOWN_SEGMENTS) {
         for (let e = el, d = 0; e && e !== document.body && d < depth; e = e.parentElement, d++) chain.push(describe(e));
         console.log(`#${i + 1} of ${els.length}: innermost first\n` + chain.map((s, j) => "  ".repeat(j) + s).join("\n"));
       });
-      console.log(`[Social Rewind lab] path: ${hrefPattern(location.pathname)}`);
+      console.log(`[Unslop lab] path: ${hrefPattern(location.pathname)}`);
       return els.length;
     },
     /**
@@ -175,11 +175,11 @@ function labRuntime(config, KNOWN_SEGMENTS) {
       try {
         el = document.querySelector(selector);
       } catch {
-        console.log(`[Social Rewind lab] invalid selector ${selector}`);
+        console.log(`[Unslop lab] invalid selector ${selector}`);
         return 0;
       }
       if (!el) {
-        console.log(`[Social Rewind lab] nothing matches ${selector}`);
+        console.log(`[Unslop lab] nothing matches ${selector}`);
         return 0;
       }
       let top = el;
@@ -209,10 +209,10 @@ function labRuntime(config, KNOWN_SEGMENTS) {
       const links = [...document.querySelectorAll(keyLinks)];
       const videos = [...document.querySelectorAll("video")];
       console.log(
-        "%cSocial Rewind lab: post counter",
+        "%cUnslop lab: post counter",
         "font-weight:bold",
         `\n  path: ${hrefPattern(location.pathname)}` +
-          `\n  posts counted: ${window.SocialRewind?.postsViewed?.() ?? "n/a"}` +
+          `\n  posts counted: ${window.Unslop?.postsViewed?.() ?? "n/a"}` +
           `\n  counter items (${def?.item ?? "none"}): ${def ? count(def.item) : 0}` +
           `\n  articles: ${arts.length}, with a post/reel link: ${arts.filter((a) => a.querySelector(keyLinks)).length}, on screen: ${arts.filter(onScreen).length}` +
           `\n  post/reel links: ${links.length}, on screen: ${links.filter(onScreen).length}` +
@@ -238,8 +238,8 @@ function labRuntime(config, KNOWN_SEGMENTS) {
         }
         console.log(
           e && e !== document.body
-            ? `[Social Rewind lab] on-screen video: a post/reel link is ${up} level(s) up, in ${describe(e)}`
-            : "[Social Rewind lab] on-screen video: no post/reel link anywhere above it",
+            ? `[Unslop lab] on-screen video: a post/reel link is ${up} level(s) up, in ${describe(e)}`
+            : "[Unslop lab] on-screen video: no post/reel link anywhere above it",
         );
       }
       return rows;
@@ -256,7 +256,7 @@ function labRuntime(config, KNOWN_SEGMENTS) {
           belowViewportBy: Math.round(r.top - innerHeight),
         };
       });
-      console.log(`[Social Rewind lab] ${arts.length} articles, scrolled ${Math.round(scrollY)} of ${document.documentElement.scrollHeight}px`);
+      console.log(`[Unslop lab] ${arts.length} articles, scrolled ${Math.round(scrollY)} of ${document.documentElement.scrollHeight}px`);
       console.table(rows);
       return rows;
     },
@@ -265,21 +265,21 @@ function labRuntime(config, KNOWN_SEGMENTS) {
      * so the site's "load more" observers still see them pass. collapse(false) undoes it.
      */
     collapse(on = true) {
-      let s = document.getElementById("social-rewind-lab-collapse");
+      let s = document.getElementById("unslop-lab-collapse");
       if (!on) {
         s?.remove();
-        console.log("[Social Rewind lab] collapse off: hidden elements are display:none again");
+        console.log("[Unslop lab] collapse off: hidden elements are display:none again");
         return;
       }
       if (!s) {
         s = document.createElement("style");
-        s.id = "social-rewind-lab-collapse";
+        s.id = "unslop-lab-collapse";
         (document.head ?? document.documentElement).appendChild(s);
       }
       s.textContent =
         "[data-sr-hidden] { display: block !important; height: 0 !important; min-height: 0 !important; overflow: hidden !important;" +
         " margin: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0 !important; pointer-events: none !important; }";
-      console.log("[Social Rewind lab] collapse on: hidden elements now take 0px but stay in the layout. Keep scrolling: do new posts load?");
+      console.log("[Unslop lab] collapse on: hidden elements now take 0px but stay in the layout. Keep scrolling: do new posts load?");
     },
     /** Same, starting from an element (e.g. $0, the one selected in the Elements tab). */
     inspectElement(el, depth = 14) {
@@ -295,7 +295,7 @@ function labRuntime(config, KNOWN_SEGMENTS) {
       for (const [id, m] of Object.entries(pack.modes ?? {})) {
         rows.push(...rowsFor(`mode:${id}`, m.rules, config.settings.mode === id));
       }
-      const style = document.getElementById("social-rewind-style");
+      const style = document.getElementById("unslop-style");
       let cssRules = null;
       try {
         cssRules = style?.sheet?.cssRules.length ?? null;
@@ -332,12 +332,12 @@ function labRuntime(config, KNOWN_SEGMENTS) {
       // Don't print the username itself: the output gets pasted into chats.
       const usernameSummary = !username ? "no" : username.startsWith("no (") || username.startsWith("INVALID") ? username : `yes (${username.length} characters, starts with "${username[0]}")`;
       console.log(
-        "%cSocial Rewind lab",
+        "%cUnslop lab",
         "font-weight:bold",
         `\n  path: ${hrefPattern(document.documentElement.getAttribute("data-sr-path") ?? location.pathname)}` +
           `\n  style sheet applied: ${cssRules ? `yes (${cssRules} rules)` : "NO (blocked by the site's Content-Security-Policy?)"}` +
           `\n  username detected: ${usernameSummary}` +
-          `\n  posts counted: ${window.SocialRewind?.postsViewed?.() ?? "n/a"}` +
+          `\n  posts counted: ${window.Unslop?.postsViewed?.() ?? "n/a"}` +
           `\n  articles on page: ${count("article")}`,
       );
       console.table(rows);
@@ -349,14 +349,14 @@ function labRuntime(config, KNOWN_SEGMENTS) {
 export async function makeSnippet(pack, opts = {}) {
   const [page, isolated] = await Promise.all([bundle("src/page.ts"), bundle("src/isolated.ts")]);
   const cfg = JSON.stringify(labConfig(pack, opts)).replaceAll("<", "\\u003c");
-  const wrap = (src) => `(function(){"use strict";const __SR_CONFIG__ = ${cfg};\n${src}\n})();`;
-  return `/* Social Rewind lab snippet. Paste into Safari's console on instagram.com. */
+  const wrap = (src) => `(function(){"use strict";const __UNSLOP_CONFIG__ = ${cfg};\n${src}\n})();`;
+  return `/* Unslop lab snippet. Paste into Safari's console on instagram.com. */
 (function(){
-  if (window.__socialRewindLab) { console.warn("[Social Rewind lab] already loaded. Reload the page to run it again."); return; }
-  window.__socialRewindLab = true;
+  if (window.__unslopLab) { console.warn("[Unslop lab] already loaded. Reload the page to run it again."); return; }
+  window.__unslopLab = true;
   // Plain Safari has no native bridge: log engine events to the console instead.
   try {
-    if (!window.webkit?.messageHandlers?.socialRewind) {
+    if (!window.webkit?.messageHandlers?.unslop) {
       // identity events carry the username: redact before logging (output gets pasted into chats).
       // Paths name people too (/<handle>/): keep known segments, mask the rest.
       const KNOWN = new Set(${JSON.stringify(KNOWN_SEGMENTS)});
@@ -370,14 +370,14 @@ export async function makeSnippet(pack, opts = {}) {
         if (typeof out.message === "string") out.message = out.message.split(" ").map((w) => (w.startsWith("/") ? mask(w) : w)).join(" ");
         return out;
       };
-      window.webkit = Object.assign(window.webkit || {}, { messageHandlers: { socialRewind: { postMessage: (e) => console.log("[SR]", e.type, redact(e)) } } });
+      window.webkit = Object.assign(window.webkit || {}, { messageHandlers: { unslop: { postMessage: (e) => console.log("[Unslop]", e.type, redact(e)) } } });
     }
-  } catch (e) { console.warn("[Social Rewind lab] couldn't attach event logger", e); }
+  } catch (e) { console.warn("[Unslop lab] couldn't attach event logger", e); }
 })();
 ${wrap(page)}
 ${wrap(isolated)}
-window.SocialRewindLab = (${labRuntime.toString()})(${cfg}, ${JSON.stringify(KNOWN_SEGMENTS)});
-console.log("[Social Rewind lab] loaded. Outlined elements are labeled with the rule that matched. Then run: SocialRewindLab.report()  or  SocialRewindLab.inspect('Suggested for you')");
+window.UnslopLab = (${labRuntime.toString()})(${cfg}, ${JSON.stringify(KNOWN_SEGMENTS)});
+console.log("[Unslop lab] loaded. Outlined elements are labeled with the rule that matched. Then run: UnslopLab.report()  or  UnslopLab.inspect('Suggested for you')");
 `;
 }
 

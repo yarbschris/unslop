@@ -6,8 +6,8 @@ Legend: ✅ done · 🚧 in progress · ⬜ not started · ❓ needs a decision 
 - ⬜ 0.1 Request the Family Controls (Distribution) entitlement from Apple. *Owner action, can take weeks.*
 - ❓ 0.2 Instagram mobile web in `WKWebView`: login persists across launches; feed, DMs, stories and saved posts all work.
 - ❓ 0.3 Network filter: confirm feed data comes through `fetch`/XHR JSON we can rewrite, and record the real response shapes (scrubbed) in `docs/spikes/instagram-network.md`. Also check whether the first feed page arrives server-rendered in the HTML.
-- ✅ 0.4 Shield → app handoff: `openParentalControlsApp` opens the app on the right platform, confirmed on device (ADR 0009). Unverified fallback: the notification → `socialrewind://` deep link on iOS versions without that response.
-- ✅ 0.5 Blocking instagram.com (picked under Websites in the app picker) blocks it in Safari but not in Social Rewind's own `WKWebView` (2026-12-01, ADR 0015). Other browsers still open it. The system-wide web content filter (`webContent.blockedByFilter`) wasn't tried.
+- ✅ 0.4 Shield → app handoff: `openParentalControlsApp` opens the app on the right platform, confirmed on device (ADR 0009). Unverified fallback: the notification → `unslop://` deep link on iOS versions without that response.
+- ✅ 0.5 Blocking instagram.com (picked under Websites in the app picker) blocks it in Safari but not in Unslop's own `WKWebView` (2026-12-01, ADR 0015). Other browsers still open it. The system-wide web content filter (`webContent.blockedByFilter`) wasn't tried.
 - ❓ 0.6 Which Instagram features appear on mobile web at all: reposts, AI info labels, story ads.
 - ❓ 0.7 Home Screen shortcut (ADR 0007): the settings steps work, and the shortcut opens the filtered view directly. Also try a "When Instagram is opened" personal automation as a way around the notification step.
 
@@ -15,9 +15,9 @@ Legend: ✅ done · 🚧 in progress · ⬜ not started · ❓ needs a decision 
 - ✅ Repository, license, docs
 - ✅ Filter engine core: router guard, DOM filter, network filter, counter, bridge (85 unit tests)
 - ✅ Two-world split (page / isolated), config by closure, untrusted bridge (ADR 0004)
-- ✅ Native URL-observer route backstop, with loop breaker (unit-tested in RewindCore; not yet run on a device)
+- ✅ Native URL-observer route backstop, with loop breaker (unit-tested in UnslopCore; not yet run on a device)
 - 🚧 Instagram rule pack v0 (selectors **unverified** until spikes 0.2/0.3)
-- ✅ RewindCore Swift package: settings, rule packs, allowlist, config builder, route guard (38 tests)
+- ✅ UnslopCore Swift package: settings, rule packs, allowlist, config builder, route guard (38 tests)
 - 🚧 iOS app shell: onboarding, settings, browser, grayscale, counter UI, scroll reminders (written; not yet compiled with Xcode)
 - 🚧 Screen Time extensions: shield UI, shield action
 - ⬜ App icon and visual design
@@ -55,20 +55,20 @@ Idea: **count hidden posts and ads** ("31 suggested posts and 4 ads hidden"). It
 
 Idea: **Threads support** (threads.com) as its own platform, instead of only hiding Instagram's link to it.
 
-**Block the platforms' websites in Safari** (🚧 built, ADR 0015). Websites picked with the app (instagram.com) are shielded under the same rules as the app. That covers unlock times, post mode and focus schedules. On device this blocks Safari and leaves Social Rewind's own web view alone.
-- **Other browsers aren't covered, on purpose for now.** Someone regulating their own use could as easily delete Social Rewind as install another browser. Revisit with family mode.
+**Block the platforms' websites in Safari** (🚧 built, ADR 0015). Websites picked with the app (instagram.com) are shielded under the same rules as the app. That covers unlock times, post mode and focus schedules. On device this blocks Safari and leaves Unslop's own web view alone.
+- **Other browsers aren't covered, on purpose for now.** Someone regulating their own use could as easily delete Unslop as install another browser. Revisit with family mode.
 - An in-app browser for external links stays optional.
 
 Idea (low demand, maybe): a **text-only mode** that hides images and video.
 
 Idea: a **conversation feed**. Scroll through the posts and reels shared in one DM thread, from both people, as a feed (TikTok has this). Build it only from what the thread page already shows, on-device. Don't call Instagram's private APIs or store anything. Legal and App Review notes are in the PR or issue that picks this up.
 
-Idea: **family mode**. A parent installs Social Rewind, pairs it with their child's copy, and manages the child's settings from their own phone. Feasible without a server of our own:
+Idea: **family mode**. A parent installs Unslop, pairs it with their child's copy, and manages the child's settings from their own phone. Feasible without a server of our own:
 - **Authorization:** on the child's phone, Screen Time's child authorization (`AuthorizationCenter.requestAuthorization(for: .child)`) runs through Family Sharing. A parent then has to approve removing the app or revoking access, which is far stronger than the settings PIN.
 - **Transport:** CloudKit sharing (`CKShare`) between the parent's and the child's Apple Accounts. The child's copy subscribes and applies the settings, filters, limits and shields itself, because a parent's device can't shield apps on another phone directly. The data sits in Apple's iCloud, never on a server of ours.
 - **Constraint change:** this is new network traffic. CLAUDE.md allows only the platforms' hosts and the opt-in rule refresh, so family mode needs an explicit decision (an ADR), has to stay opt-in, and must sync settings only, never what the child views.
 - **Low-tech version today:** a parent sets the settings PIN on the child's phone.
 - **Other browsers:** a website block only covers Safari, so a child could open instagram.com in Chrome or another browser. Family mode has to close that gap. Options:
-  - the system-wide web content filter (`webContent.blockedByFilter`), first checking that it spares Social Rewind's own web view;
+  - the system-wide web content filter (`webContent.blockedByFilter`), first checking that it spares Unslop's own web view;
   - locking other browser apps;
   - Screen Time's own rule against installing apps.

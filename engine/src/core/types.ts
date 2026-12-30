@@ -2,7 +2,7 @@
  * Contract between the native shell (iOS/Android), the rule packs in /rules,
  * and the engine. Mirror any change here in:
  *   - rules/schema/rule-pack.schema.json
- *   - ios/Packages/RewindCore/Sources/RewindCore/{RulePack,PlatformSettings,BridgeEvent}.swift
+ *   - ios/Packages/UnslopCore/Sources/UnslopCore/{RulePack,PlatformSettings,BridgeEvent}.swift
  */
 
 /** Bump when the engine gains a capability that rule packs may depend on. */
@@ -232,7 +232,7 @@ export interface IdentityDef {
 }
 
 // ---------------------------------------------------------------------------
-// Events to native (webkit.messageHandlers.socialRewind in the isolated world / SocialRewindAndroid).
+// Events to native (webkit.messageHandlers.unslop in the isolated world / UnslopAndroid).
 // Native must treat these as untrusted input.
 // ---------------------------------------------------------------------------
 

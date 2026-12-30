@@ -1,15 +1,15 @@
 import Foundation
 import FamilyControls
 import ManagedSettings
-import RewindCore
+import UnslopCore
 
 /// The App Group shared by the app and its Screen Time extensions.
-/// Comes from the `SRAppGroupIdentifier` Info.plist key (set from `SR_APP_GROUP`
+/// Comes from the `UnslopAppGroupIdentifier` Info.plist key (set from `UNSLOP_APP_GROUP`
 /// in ios/Config/Base.xcconfig), so forks can use their own group.
 enum AppGroup {
     static var identifier: String {
-        (Bundle.main.object(forInfoDictionaryKey: "SRAppGroupIdentifier") as? String)
-            .flatMap { $0.isEmpty ? nil : $0 } ?? "group.app.socialrewind"
+        (Bundle.main.object(forInfoDictionaryKey: "UnslopAppGroupIdentifier") as? String)
+            .flatMap { $0.isEmpty ? nil : $0 } ?? "group.app.unslop"
     }
 
     static var containerURL: URL? {

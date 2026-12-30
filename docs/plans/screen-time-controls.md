@@ -5,7 +5,7 @@
 ## What exists today
 - A locked platform's native app is shielded all day, every day (`ShieldManager`, `AppModel.applyShields`). The only switch is the lock toggle in Locked apps, behind the settings PIN.
 - The shield's primary button opens the filtered browser (ADR 0009). The secondary button only closes the shield.
-- The only timed unlock is the **sign-in unlock** (`AppModel.unlockForSignIn`). It lives in memory, ends when the user comes back to Social Rewind, and has a 16-minute `DeviceActivity` backstop.
+- The only timed unlock is the **sign-in unlock** (`AppModel.unlockForSignIn`). It lives in memory, ends when the user comes back to Unslop, and has a 16-minute `DeviceActivity` backstop.
 - `DeviceActivityMonitorExtension` only re-locks after a sign-in unlock. Sleep mode and time limits are TODOs.
 - Scroll reminders nudge inside the filtered browser and enforce nothing.
 
@@ -17,19 +17,19 @@
    - **Started from** Home (a button on the platform's row) or the shield's **secondary button** ("Use Instagram for 10 min"). Never from the filtered browser, per ADR 0005.
    - **10-second countdown** before it unlocks. Leaving the countdown cancels it.
    - When the time is up, the app is shielded again. A notification warns a minute before. The user can end it early from Home.
-   - Coming back to Social Rewind does **not** end it, unlike the sign-in unlock.
-3. **Sleep mode.** A nightly window (start, end, weekdays) when everything is locked: the native apps *and* Social Rewind's filtered browser. Unlock windows and post mode don't apply during it.
+   - Coming back to Unslop does **not** end it, unlike the sign-in unlock.
+3. **Sleep mode.** A nightly window (start, end, weekdays) when everything is locked: the native apps *and* Unslop's filtered browser. Unlock windows and post mode don't apply during it.
 4. **Daily time limits.** N minutes a day in a platform's filtered browser. A warning comes a minute before. At the limit the browser closes and shows "Limit reached for today", until midnight.
 
 ## Design
 
-### One lock policy, in RewindCore
+### One lock policy, in UnslopCore
 Today two places decide what's shielded:
 - **The app** (`AppModel.applyShields`) knows about in-memory sign-in unlocks.
 - **The extension** (`ShieldState.reapplyAll`) knows only which platforms are locked.
 
 With windows and timed unlocks, either side would re-shield in the middle of a window. So:
-- **`LockPolicy`** (RewindCore, pure Swift, `swift test`) takes the time, a calendar, the saved settings and the active temporary unlocks. It returns each platform's state: `locked(reason, until:)` or `unlocked(reason, until:)`. Reasons: `.always`, `.sleep`, `.window`, `.postMode`, `.signIn`.
+- **`LockPolicy`** (UnslopCore, pure Swift, `swift test`) takes the time, a calendar, the saved settings and the active temporary unlocks. It returns each platform's state: `locked(reason, until:)` or `unlocked(reason, until:)`. Reasons: `.always`, `.sleep`, `.window`, `.postMode`, `.signIn`.
 - **Temporary unlocks** (post mode and sign-in) are saved in the App Group with an expiry date, so the extension sees them.
 - **Every shield change goes through one function** in `Shared/` that evaluates the policy and writes `ManagedSettingsStore`. The app calls it on launch, on returning to the foreground and after any change. The extension calls it on every `intervalDidStart` / `intervalDidEnd`, whichever activity fired. Screen Time events only mean "wake up and recompute". Which event fired doesn't matter, so a missed or out-of-order event can't leave the wrong state.
 - **Precedence:** sleep > temporary unlock (post mode, sign-in) > unlock window > locked. Post mode can't start during sleep, and sleep starting ends post mode.
@@ -50,9 +50,9 @@ The shield can't show a countdown, and an extension may not be able to start a s
 - When post mode is off, during sleep, or on iOS without `openParentalControlsApp`, the secondary button stays "Close". The shield reads the settings to choose its label.
 
 ### Filtered browser limits (in the app, not Screen Time)
-The roadmap and the extension's comments planned for Screen Time to enforce these, and for sleep mode to shield Social Rewind itself. This plan enforces them in the app instead. That's a design choice, and it changes the earlier intent:
-- Screen Time works on app tokens. We expect it couldn't tell Instagram time in our browser apart from time in the rest of Social Rewind (a device check below).
-- Shielding Social Rewind would also lock its Settings and the PIN screen.
+The roadmap and the extension's comments planned for Screen Time to enforce these, and for sleep mode to shield Unslop itself. This plan enforces them in the app instead. That's a design choice, and it changes the earlier intent:
+- Screen Time works on app tokens. We expect it couldn't tell Instagram time in our browser apart from time in the rest of Unslop (a device check below).
+- Shielding Unslop would also lock its Settings and the PIN screen.
 
 How:
 - Foreground time is measured from timestamps: a visit starts when the browser appears or the app becomes active, and ends when either goes away. The elapsed time is added to a per-day, per-platform count next to `ViewStats`. Counting `BrowserController.minuteElapsed` ticks instead would miss every visit under a minute, so reopening would dodge the limit. The tick only drives the one-minute warning.
@@ -71,7 +71,7 @@ Following ADR 0005, only loosening asks for the PIN:
 Starting a post-mode session doesn't need the PIN; the countdown is the friction. Ending one early never does.
 
 ### Settings shape
-- `ScreenTimeSettings` in RewindCore, saved in `SharedStore`. It holds per-platform windows, post mode (on/off and limit) and the daily limit, plus the global sleep schedule.
+- `ScreenTimeSettings` in UnslopCore, saved in `SharedStore`. It holds per-platform windows, post mode (on/off and limit) and the daily limit, plus the global sleep schedule.
 - `TemporaryUnlock`, in its own App Group key: platform, reason, start, expiry.
 - `BuildFeatures.screenTime` hides the native-app parts in the TestFlight preview. Time limits and sleep for the filtered browser still work there.
 
@@ -92,7 +92,7 @@ Check these on a phone before relying on them, in this order:
   If neither works, limits start at 15 minutes.
 - **Midnight.** Windows and sleep schedules that cross midnight start and end on the right days. A post-mode session started at 23:55 crosses midnight too.
 - **Shield refresh.** The shield's text and secondary-button label change after the settings or the time change, not only when the shield first appears.
-- **Counting Social Rewind with Screen Time.** Whether picking Social Rewind in the app picker could give per-platform time at all. If it could, revisit in-app enforcement.
+- **Counting Unslop with Screen Time.** Whether picking Unslop in the app picker could give per-platform time at all. If it could, revisit in-app enforcement.
 - **Activity cap.** How many activities can be monitored at once (reportedly about 20). Windows × weekdays can exceed it, so the editor may need a cap or daily schedules.
 - **Extension reliability.** `intervalDidStart` / `intervalDidEnd` fire while the phone is locked or the app is killed, and the extension can read the App Group and write the shield inside its memory limit.
 - **Secondary button.** It can answer `openParentalControlsApp`, and the handoff intent reaches the app.

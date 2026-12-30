@@ -3,14 +3,14 @@
 **Status:** accepted (2026-11-24)
 
 ## Context
-The first engine was one bundle in the page content world, with its config in `window.__SOCIAL_REWIND_CONFIG__` and its API at `window.SocialRewind`. A review found that the platform's own scripts could:
-- read the config (settings, username, the whole pack), which makes Social Rewind trivial to fingerprint,
-- call `SocialRewind.stop()` or switch modes, and
+The first engine was one bundle in the page content world, with its config in `window.__UNSLOP_CONFIG__` and its API at `window.Unslop`. A review found that the platform's own scripts could:
+- read the config (settings, username, the whole pack), which makes Unslop trivial to fingerprint,
+- call `Unslop.stop()` or switch modes, and
 - post forged events to native through `webkit.messageHandlers`.
 
 ## Decision
 - **Page world**: only what has to wrap page globals (`history`, `fetch`, `XMLHttpRequest`). No bridge, no globals.
-- **Isolated world** (`WKContentWorld` "SocialRewind"): DOM/CSS filtering, the counter, identity, and the bridge, with the message handler registered only in this world.
+- **Isolated world** (`WKContentWorld` "Unslop"): DOM/CSS filtering, the counter, identity, and the bridge, with the message handler registered only in this world.
 - **Config by closure** for both bundles, never as a global.
 - **Shared DOM as the only channel** from page to isolated (`html[data-sr-path]`, `html[data-sr-event]`), treated as untrusted.
 - **Native URL observation** is the authoritative route enforcement. JS routing is best-effort.

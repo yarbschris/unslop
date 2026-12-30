@@ -8,7 +8,7 @@
 |---|---|---|
 | macOS 15+ | iOS builds need Xcode | — |
 | Xcode 26 (or the latest release) | Builds the iOS app and extensions | Mac App Store, then `sudo xcode-select -s /Applications/Xcode.app` |
-| XcodeGen | Generates `SocialRewind.xcodeproj` from `ios/project.yml` | `brew install xcodegen` |
+| XcodeGen | Generates `Unslop.xcodeproj` from `ios/project.yml` | `brew install xcodegen` |
 | Node 22+ and pnpm | Filter engine | `brew install node pnpm` |
 | A physical iPhone (iOS 17+) | Screen Time shielding doesn't work in the Simulator | — |
 | Apple Developer Program | Family Controls capability, device builds, TestFlight | developer.apple.com |
@@ -22,7 +22,7 @@ cd engine
 pnpm install
 pnpm test        # unit tests (vitest + happy-dom)
 pnpm typecheck
-pnpm build       # → engine/dist/social-rewind-{page,isolated}.js
+pnpm build       # → engine/dist/unslop-{page,isolated}.js
 ```
 
 ### iOS
@@ -30,7 +30,7 @@ pnpm build       # → engine/dist/social-rewind-{page,isolated}.js
 ```sh
 cd ios
 xcodegen generate
-open SocialRewind.xcodeproj
+open Unslop.xcodeproj
 ```
 
 A pre-build step builds the engine and copies the bundle and `rules/*.json` into the app's resources.
@@ -56,4 +56,4 @@ Captured HTML or JSON from your own account can contain names, messages and phot
 
 Work on a feature branch, never directly on `main`, and open a pull request. Use one branch per feature or fix, named by area: `rules/…`, `engine/…`, `ios/…`, `docs/…`. That keeps each change easy to review, track and roll back. `main` is protected: a PR can merge only when the **engine OK** and **iOS OK** checks pass. They run on every PR and skip the expensive jobs when the PR doesn't touch what they test, so docs-only PRs pass in seconds.
 
-Small, focused commits. Run `scripts/test-all.sh` (engine, rule validation and RewindCore) before opening a PR. Rule packs are read by both the engine and the Swift code, so a rules change must pass both.
+Small, focused commits. Run `scripts/test-all.sh` (engine, rule validation and UnslopCore) before opening a PR. Rule packs are read by both the engine and the Swift code, so a rules change must pass both.

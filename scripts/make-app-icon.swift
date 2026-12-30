@@ -1,11 +1,11 @@
-// Draws the 1024×1024 app icon, the "Frame" mark: crop marks around two rounded rewind chevrons, in
-// cream on the app's blue. The same shapes as ios/Shared/BrandMark.swift; keep the two in step.
+// Draws the 1024×1024 app icon, the "Frame" mark: crop marks around one focus dot, in cream on the
+// app's blue. The same shapes as ios/Shared/BrandMark.swift; keep the two in step.
 // Run from the repo root:  swift scripts/make-app-icon.swift
-// Writes ios/SocialRewind/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png (opaque, no alpha).
+// Writes ios/Unslop/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png (opaque, no alpha).
 import AppKit
 
 let size = 1024
-let out = "ios/SocialRewind/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+let out = "ios/Unslop/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 
 func color(_ hex: UInt32) -> CGColor {
     CGColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
@@ -41,17 +41,8 @@ ctx.setLineWidth(56)
 ctx.addPath(corners)
 ctx.strokePath()
 
-// Two rewind chevrons, rounded by a stroke in the same colour.
-let chevrons = CGMutablePath()
-for tip in [360, 486] {
-    chevrons.move(to: CGPoint(x: tip, y: 512))
-    chevrons.addLine(to: CGPoint(x: tip + 140, y: 414))
-    chevrons.addLine(to: CGPoint(x: tip + 140, y: 610))
-    chevrons.closeSubpath()
-}
-ctx.setLineWidth(40)
-ctx.addPath(chevrons)
-ctx.drawPath(using: .fillStroke)
+// The focus dot, centred.
+ctx.fillEllipse(in: CGRect(x: 512 - 84, y: 512 - 84, width: 168, height: 168))
 
 guard let image = ctx.makeImage(),
       let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else {

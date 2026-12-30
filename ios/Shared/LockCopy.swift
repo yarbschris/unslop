@@ -1,5 +1,5 @@
 import Foundation
-import RewindCore
+import UnslopCore
 
 /// Wording for lock states, shared by the app and the shield screen.
 enum LockCopy {

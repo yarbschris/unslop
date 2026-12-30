@@ -10,9 +10,9 @@ Sleep mode was one nightly window. The maintainer wanted any number of schedules
 - **What a schedule locks.** The same for every schedule:
   - every platform's picked app, even at its unlock times or with its lock off;
   - post mode, which can't start, and a running session ends;
-  - Social Rewind's filtered view;
+  - Unslop's filtered view;
   - plus any **extra apps**, categories or websites picked for that schedule with `FamilyActivityPicker`, saved per schedule id as opaque tokens.
-- **Extra apps get their own `ManagedSettingsStore`** (`socialRewindFocus`), cut to 50 apps, 50 websites and 50 categories. Screen Time reportedly shields nothing at all past 50, and a separate store means that can never undo the platforms' shields. Picked categories shield the category's websites too.
+- **Extra apps get their own `ManagedSettingsStore`** (`unslopFocus`), cut to 50 apps, 50 websites and 50 categories. Screen Time reportedly shields nothing at all past 50, and a separate store means that can never undo the platforms' shields. Picked categories shield the category's websites too.
 - **Breaks.**
   - "Take a break" always asks for the settings PIN (`requirePin`, even just after it was entered), and is only offered when a PIN exists.
   - A break lasts 15 minutes, never past the session's end. It opens the filtered view and the extra apps. The platforms' own apps and post mode stay locked.
@@ -25,10 +25,10 @@ Sleep mode was one nightly window. The maintainer wanted any number of schedules
   - Every window, whether a focus schedule or an unlock time, now uses **one daily activity named after its times** (`time.0900-1700`), whatever its weekdays, and windows with the same times share one. A weekday schedule takes one slot instead of five.
   - Syncing still stops the old `window.` and `sleep.` activities.
 - **Lock screen.**
-  - During a session it says "Locked by Work", with **Close** and **Take a break**. The break opens Social Rewind through a `.focusBreak` handoff, where the PIN is asked for.
+  - During a session it says "Locked by Work", with **Close** and **Take a break**. The break opens Unslop through a `.focusBreak` handoff, where the PIN is asked for.
   - On a break, a platform's shield offers its filtered view again.
   - The buttons are decided from the policy when tapped, not from the label, which can be out of date. Apps shielded through a category are handled too.
-  - **Close is the primary button in every focus layout**, on a break too ("Open in Social Rewind" is then the secondary one). iOS kept showing the pre-break lock screen on instagram.com during a break, so the buttons act by position (`LockPolicy.shieldResponse`, tested): a stale "Take a break" on a break opens the filtered view, and a stale "Open in Social Rewind" after one asks for a new break. `ShieldState.apply` also takes the platforms' shield off and back on when a break starts or ends, to make iOS redraw it. On device the app's lock screen did switch to the break layout, but Safari kept the old one for instagram.com, even in a new tab, until Safari was quit. So **a platform's website gets one focus layout, the same on a break or not**: Close, and "Open in Social Rewind", which takes a break (PIN) or, on one, opens the filtered view.
+  - **Close is the primary button in every focus layout**, on a break too ("Open in Unslop" is then the secondary one). iOS kept showing the pre-break lock screen on instagram.com during a break, so the buttons act by position (`LockPolicy.shieldResponse`, tested): a stale "Take a break" on a break opens the filtered view, and a stale "Open in Unslop" after one asks for a new break. `ShieldState.apply` also takes the platforms' shield off and back on when a break starts or ends, to make iOS redraw it. On device the app's lock screen did switch to the break layout, but Safari kept the old one for instagram.com, even in a new tab, until Safari was quit. So **a platform's website gets one focus layout, the same on a break or not**: Close, and "Open in Unslop", which takes a break (PIN) or, on one, opens the filtered view.
   - Instagram's app and website stay locked on a break, Safari included: Safari would be Instagram with no filters.
 - **Naming.** Focus schedules, on a Focus tab, to stay distinct from the iPhone's own Focus modes.
 

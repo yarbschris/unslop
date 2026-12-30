@@ -56,12 +56,12 @@ describe("DOM filter", () => {
   });
 
   it("injects a style element and keeps it attached", async () => {
-    const style = document.getElementById("social-rewind-style")!;
+    const style = document.getElementById("unslop-style")!;
     expect(style.textContent).toContain('a[href="/reels/"] { display: none !important; }');
     style.remove();
     main().appendChild(document.createElement("div"));
     await flush();
-    expect(document.getElementById("social-rewind-style")).not.toBeNull();
+    expect(document.getElementById("unslop-style")).not.toBeNull();
   });
 
   it("sets the route attribute used for path-scoped CSS", () => {
@@ -91,8 +91,8 @@ describe("buildCss", () => {
 describe("debug labels", () => {
   it("label CSS-matched and JS-hidden elements with their rule id", () => {
     const css = buildCss(compile(config()), { debug: true, grayscale: false });
-    expect(css).toContain('a[href="/reels/"]::before { content: "SR blockReels.css0"');
-    expect(css).toContain(`[${HIDDEN_ATTR}]::before { content: "SR " attr(${HIDDEN_ATTR})`);
+    expect(css).toContain('a[href="/reels/"]::before { content: "Unslop blockReels.css0"');
+    expect(css).toContain(`[${HIDDEN_ATTR}]::before { content: "Unslop " attr(${HIDDEN_ATTR})`);
     expect(buildCss(compile(config()), { debug: false, grayscale: false })).not.toContain("::before");
   });
 });

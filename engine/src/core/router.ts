@@ -116,7 +116,7 @@ function sameOriginHref(to: string): string | null {
 // interstitial or a bad pack makes us bounce, stop enforcing instead of storming.
 // ---------------------------------------------------------------------------
 
-const LOOP_KEY = "socialRewind.forcedNavs";
+const LOOP_KEY = "unslop.forcedNavs";
 export const LOOP_LIMIT = 3;
 export const LOOP_WINDOW_MS = 10_000;
 let memoryNavs: number[] = [];

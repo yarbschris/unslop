@@ -49,6 +49,6 @@ The screens were designed on a canvas the maintainer kept out of the repo, as wi
   - The maintainer asked for this on 2026-12-06. A phone handed over just after the PIN was typed shouldn't be enough to remove or replace it.
 
 ## Consequences
-- No change to RewindCore or to what's stored.
+- No change to UnslopCore or to what's stored.
 - The entry redraws once a second (a `TimelineView`), so the pause can count down and end without a tap.
-- Debug builds can open the screens directly: `-SRScreen` with `pin`, `pinOn` (with a reset requested), `pinPrompt`, `pinPaused` or `pinSetup`. The seeded ones set a PIN of 123456 in the Simulator's store.
+- Debug builds can open the screens directly: `-UnslopScreen` with `pin`, `pinOn` (with a reset requested), `pinPrompt`, `pinPaused` or `pinSetup`. The seeded ones set a PIN of 123456 in the Simulator's store.

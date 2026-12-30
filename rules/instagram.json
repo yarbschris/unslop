@@ -186,7 +186,7 @@
     },
     "hideThreadsLink": {
       "title": "Hide Threads link",
-      "description": "Hides the link to Threads, which would open outside Social Rewind.",
+      "description": "Hides the link to Threads, which would open outside Unslop.",
       "group": "content",
       "default": true,
       "rules": {

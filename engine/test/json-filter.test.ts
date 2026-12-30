@@ -70,11 +70,11 @@ describe("big integers", () => {
 
   it("leaves digits inside strings (including escaped quotes) alone", () => {
     expect(protectBigInts('{"a":"x\\"12345678901234567","b":12345678901234567}')).toBe(
-      '{"a":"x\\"12345678901234567","b":"\\u0000SRBIG:12345678901234567"}',
+      '{"a":"x\\"12345678901234567","b":"\\u0000UNSLOPBIG:12345678901234567"}',
     );
   });
 
   it("refuses to filter bodies that already contain the marker", () => {
-    expect(filterBody('{"items":[{"ad_id":1,"x":"\\u0000SRBIG:1"}]}', [isAd])).toBeNull();
+    expect(filterBody('{"items":[{"ad_id":1,"x":"\\u0000UNSLOPBIG:1"}]}', [isAd])).toBeNull();
   });
 });

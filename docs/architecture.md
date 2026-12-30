@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-┌──────────────── Social Rewind (SwiftUI app) ────────────────┐
+┌──────────────────── Unslop (SwiftUI app) ────────────────────┐
 │ Onboarding · Platform settings · Stats                       │
 │                                                              │
 │ PlatformBrowser (one WKWebView per platform, kept alive)     │
@@ -9,7 +9,7 @@
 │  ├─ WKContentRuleList                    native blocking     │
 │  ├─ NavigationPolicy                     host allowlist      │
 │  ├─ WKUserScript @ documentStart, page world: router+network │
-│  ├─ WKUserScript @ documentStart, "SocialRewind" world:      │
+│  ├─ WKUserScript @ documentStart, "Unslop" world:            │
 │  │     CSS/DOM filter, counter, identity, bridge             │
 │  │     (config passed to both by closure)                    │
 │  ├─ URL observer (KVO)                   route backstop      │
@@ -25,21 +25,21 @@
 - The user authorizes with `AuthorizationCenter.shared.requestAuthorization(for: .individual)`.
 - During onboarding the user picks each platform's app in `FamilyActivityPicker`. The tokens we get back are opaque (we can't see bundle IDs), so we store `platform → ApplicationToken` based on the step the user was on.
 - `ManagedSettingsStore().shield.applications` holds every token of a platform the user has locked.
-- **ShieldConfiguration** extension: a custom shield screen ("Open with Social Rewind").
-- **ShieldAction** extension: where iOS supports it, the primary button answers `openParentalControlsApp`, which opens our app directly. A `ShieldHandoff` in the App Group tells the app which platform. On iOS versions without that response, it posts a local notification that deep-links to `socialrewind://open/<platform>` instead. See [ADR 0009](decisions/0009-shield-opens-the-app.md). *(Spike 0.4 verifies this.)*
-- **DeviceActivityMonitor**: wakes at the start and end of each Social Rewind activity and re-evaluates the shield. `LockPolicy` (RewindCore) is the only thing that decides what's shielded, and `ShieldState.apply` the only thing that writes it, for both the app and the extension ([ADR 0010](decisions/0010-one-lock-policy.md)).
+- **ShieldConfiguration** extension: a custom shield screen ("Open with Unslop").
+- **ShieldAction** extension: where iOS supports it, the primary button answers `openParentalControlsApp`, which opens our app directly. A `ShieldHandoff` in the App Group tells the app which platform. On iOS versions without that response, it posts a local notification that deep-links to `unslop://open/<platform>` instead. See [ADR 0009](decisions/0009-shield-opens-the-app.md). *(Spike 0.4 verifies this.)*
+- **DeviceActivityMonitor**: wakes at the start and end of each Unslop activity and re-evaluates the shield. `LockPolicy` (UnslopCore) is the only thing that decides what's shielded, and `ShieldState.apply` the only thing that writes it, for both the app and the extension ([ADR 0010](decisions/0010-one-lock-policy.md)).
 - **App Shortcuts** (in the app target, not an extension): `OpenPlatformIntent` opens the same deep link, so users can put a platform on the Home Screen through the Shortcuts app or open it with Siri. Notifications and intents both go through `DeepLinkRouter`. See [ADR 0007](decisions/0007-home-screen-shortcuts-via-app-intents.md).
 
 ## Filter engine (`engine/`)
 
 Two bundles, both injected at document start (see [ADR 0004](decisions/0004-two-content-worlds.md)):
 
-- **Page world** (`social-rewind-page.js`): has to share the site's JS globals in order to wrap `history`, `fetch` and `XMLHttpRequest` before the site's code runs. It contains no bridge and defines no globals. Instagram's scripts can tamper with it, but only to weaken their own filtering.
-- **Isolated world** (`social-rewind-isolated.js`, `WKContentWorld` "SocialRewind"): CSS/DOM filtering, the counter, identity and the bridge. Page scripts can't see it, and the message handler is registered only in this world.
+- **Page world** (`unslop-page.js`): has to share the site's JS globals in order to wrap `history`, `fetch` and `XMLHttpRequest` before the site's code runs. It contains no bridge and defines no globals. Instagram's scripts can tamper with it, but only to weaken their own filtering.
+- **Isolated world** (`unslop-isolated.js`, `WKContentWorld` "Unslop"): CSS/DOM filtering, the counter, identity and the bridge. Page scripts can't see it, and the message handler is registered only in this world.
 
 The two worlds share only the DOM. The page bundle writes `html[data-sr-path]` (for route-scoped CSS) and `html[data-sr-event]` (route-blocked and error events, which the isolated bundle sanitizes and forwards).
 
-Native wraps each bundle as `(function(){ const __SR_CONFIG__ = {...}; <bundle> })()`, so the config (settings, rule pack, username) is never a global the page can read.
+Native wraps each bundle as `(function(){ const __UNSLOP_CONFIG__ = {...}; <bundle> })()`, so the config (settings, rule pack, username) is never a global the page can read.
 
 | Layer | Module | World | Purpose |
 |---|---|---|---|
@@ -70,6 +70,6 @@ What a pack **can** still do: hide any element or drop any post that matches its
 
 ## Swift layout
 
-- `ios/Packages/RewindCore`: pure Swift with no UIKit or FamilyControls. Settings model, rule-pack decoding and version checks, host allowlist, and the builder for the injected config script. Unit-tested with `swift test`.
-- `ios/SocialRewind`: the SwiftUI app. Glue code around WebKit, FamilyControls and ManagedSettings.
-- `ios/Extensions/*`: the Screen Time extensions, which share settings through the App Group `group.app.socialrewind`.
+- `ios/Packages/UnslopCore`: pure Swift with no UIKit or FamilyControls. Settings model, rule-pack decoding and version checks, host allowlist, and the builder for the injected config script. Unit-tested with `swift test`.
+- `ios/Unslop`: the SwiftUI app. Glue code around WebKit, FamilyControls and ManagedSettings.
+- `ios/Extensions/*`: the Screen Time extensions, which share settings through the App Group `group.app.unslop`.

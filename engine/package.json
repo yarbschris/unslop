@@ -1,8 +1,8 @@
 {
-  "name": "@social-rewind/engine",
+  "name": "@unslop/engine",
   "version": "0.1.0",
   "private": true,
-  "description": "Filter engine injected into platform web views by Social Rewind.",
+  "description": "Filter engine injected into platform web views by Unslop.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
