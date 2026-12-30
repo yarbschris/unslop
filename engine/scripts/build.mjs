@@ -5,13 +5,13 @@ const { version } = JSON.parse(readFileSync(new URL("../package.json", import.me
 
 /** Shared options; also used by test/bundle.test.ts. */
 export const options = {
-  entryPoints: { "social-rewind-page": "src/page.ts", "social-rewind-isolated": "src/isolated.ts" },
+  entryPoints: { "unslop-page": "src/page.ts", "unslop-isolated": "src/isolated.ts" },
   outdir: "dist",
   bundle: true,
   format: "iife",
   target: ["safari17"],
   legalComments: "none",
-  banner: { js: `/* Social Rewind engine ${version} | Apache-2.0 | https://github.com/yarbschris/social-rewind */` },
+  banner: { js: `/* Unslop engine ${version} | Apache-2.0 | https://github.com/yarbschris/unslop */` },
 };
 
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -183,7 +183,7 @@ describe("loop breaker", () => {
   it("persists across reloads via sessionStorage", () => {
     const t = 2_000_000;
     for (let i = 0; i < LOOP_LIMIT; i++) allowForcedNavigation(t + i);
-    expect(JSON.parse(sessionStorage.getItem("socialRewind.forcedNavs")!)).toHaveLength(LOOP_LIMIT);
+    expect(JSON.parse(sessionStorage.getItem("unslop.forcedNavs")!)).toHaveLength(LOOP_LIMIT);
   });
 });
 

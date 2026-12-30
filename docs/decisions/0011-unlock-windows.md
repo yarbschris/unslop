@@ -7,7 +7,7 @@ A locked app used to stay locked all day. Some people want the real app at set t
 
 ## Decision
 - A locked platform's app is shielded **except during its unlock times**: up to 3 per platform, each with a start, an end and weekdays. An end at or before the start runs into the next day.
-- `WeeklyWindow` (RewindCore) holds the times and decides whether a moment falls inside one. `LockPolicy` (ADR 0010) adds the `unlockWindow` reason. Overlapping or back-to-back windows count as one.
+- `WeeklyWindow` (UnslopCore) holds the times and decides whether a moment falls inside one. `LockPolicy` (ADR 0010) adds the `unlockWindow` reason. Overlapping or back-to-back windows count as one.
 - **Screen Time activities:**
   - Each window registers repeating activities: one daily activity when it runs every day, otherwise one per weekday (`ActivityPlan`).
   - Their starts and ends only wake the extension, which re-evaluates the policy.

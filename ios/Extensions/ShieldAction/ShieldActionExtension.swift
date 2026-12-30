@@ -1,18 +1,18 @@
 import Foundation
 import ManagedSettings
-import RewindCore
+import UnslopCore
 import UserNotifications
 
 /// Handles the buttons on the shield screen.
 ///
 /// The secondary button starts post mode when it's on (the shield then labels it "Use Instagram for
-/// 15 min"): it opens Social Rewind with a `.postMode` handoff, and the app runs the countdown before
+/// 15 min"): it opens Unslop with a `.postMode` handoff, and the app runs the countdown before
 /// unlocking. Otherwise it closes the shield.
 ///
-/// The primary button opens Social Rewind on that platform. Where iOS supports it, it answers with
+/// The primary button opens Unslop on that platform. Where iOS supports it, it answers with
 /// `openParentalControlsApp`, which opens this app directly (confirmed on device, ADR 0009); a
 /// `ShieldHandoff` in the App Group tells the app which platform. On iOS versions without that
-/// response, it posts a local notification that deep-links into Social Rewind instead.
+/// response, it posts a local notification that deep-links into Unslop instead.
 /// UNVERIFIED (roadmap spike 0.4): which iOS versions lack the response; that extension-posted
 /// notifications are delivered reliably; and that this extension lives long enough for `add` to finish.
 final class ShieldActionExtension: ShieldActionDelegate {
@@ -79,11 +79,11 @@ final class ShieldActionExtension: ShieldActionDelegate {
         let content = UNMutableNotificationContent()
         if let platform {
             content.title = "Open \(platform.displayName)"
-            content.body = "Tap to open \(platform.displayName) in Social Rewind."
+            content.body = "Tap to open \(platform.displayName) in Unslop."
             content.userInfo = [NotificationKeys.url: DeepLink.open(platform).url.absoluteString]
         } else {
-            content.title = "Open Social Rewind"
-            content.body = "Tap to continue in Social Rewind."
+            content.title = "Open Unslop"
+            content.body = "Tap to continue in Unslop."
             content.userInfo = [NotificationKeys.url: "\(DeepLink.scheme)://"]
         }
         content.categoryIdentifier = NotificationKeys.openCategory

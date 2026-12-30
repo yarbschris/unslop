@@ -18,16 +18,16 @@ async function bundle(entry: string): Promise<string> {
 describe("bundles", () => {
   it("page-world bundle has no bridge access and defines no globals", async () => {
     const page = await bundle("src/page.ts");
-    expect(page).not.toMatch(/messageHandlers|SocialRewindAndroid/);
+    expect(page).not.toMatch(/messageHandlers|UnslopAndroid/);
     expect(page).not.toMatch(/defineProperty\(window/);
-    expect(page).not.toMatch(/window\.SocialRewind|__SOCIAL_REWIND_CONFIG__/);
+    expect(page).not.toMatch(/window\.Unslop|__UNSLOP_CONFIG__/);
     expect(page).toContain("__SR_CONFIG__");
   });
 
   it("isolated bundle contains the bridge and the DOM filter", async () => {
     const iso = await bundle("src/isolated.ts");
     expect(iso).toContain("messageHandlers");
-    expect(iso).toContain("social-rewind-style");
+    expect(iso).toContain("unslop-style");
     expect(iso).not.toMatch(/pushState\s*=/);
   });
 

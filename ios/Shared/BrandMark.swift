@@ -1,7 +1,7 @@
 import CoreGraphics
 import UIKit
 
-/// The Social Rewind mark ("Frame"): crop marks around two rewind chevrons. You choose what's in
+/// The Unslop mark ("Frame"): crop marks around two rewind chevrons. You choose what's in
 /// the picture. Drawn in a 1024 × 1024 space, the app icon's size, and scaled to any rect.
 /// `scripts/make-app-icon.swift` draws the same shapes for the app icon; keep the two in step.
 enum BrandMark {

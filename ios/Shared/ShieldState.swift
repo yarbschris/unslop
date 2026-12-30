@@ -1,17 +1,17 @@
 import Foundation
 import FamilyControls
 import ManagedSettings
-import RewindCore
+import UnslopCore
 
 /// Shield state that both the app and the Screen Time extensions need.
 enum ShieldState {
-    /// The named ManagedSettingsStore holding Social Rewind's shields. A computed property:
+    /// The named ManagedSettingsStore holding Unslop's shields. A computed property:
     /// ManagedSettingsStore.Name isn't Sendable, so it can't be a static let under Swift 6.
-    static var storeName: ManagedSettingsStore.Name { ManagedSettingsStore.Name("socialRewind") }
+    static var storeName: ManagedSettingsStore.Name { ManagedSettingsStore.Name("unslop") }
 
     /// A second store for focus schedules' extra apps, so going over Screen Time's per-store limit
     /// there can never undo the platforms' own shields.
-    static var focusStoreName: ManagedSettingsStore.Name { ManagedSettingsStore.Name("socialRewindFocus") }
+    static var focusStoreName: ManagedSettingsStore.Name { ManagedSettingsStore.Name("unslopFocus") }
 
     /// Screen Time shields at most 50 apps, 50 websites and 50 categories per store; past that it
     /// reportedly shields nothing at all. Extra apps are cut to this.
@@ -48,7 +48,7 @@ enum ShieldState {
             let selection = store.selection(for: platform)
             apps.formUnion(selection?.applicationTokens ?? [])
             // Websites picked with the app (instagram.com) follow the same rules. On device, a block
-            // of instagram.com stopped Safari but not Social Rewind's own web view (ADR 0015).
+            // of instagram.com stopped Safari but not Unslop's own web view (ADR 0015).
             // Other browsers aren't covered.
             websites.formUnion(selection?.webDomainTokens ?? [])
         }

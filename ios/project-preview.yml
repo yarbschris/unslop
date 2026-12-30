@@ -1,15 +1,15 @@
 include:
   - project.yml
-name: SocialRewindPreview
+name: UnslopPreview
 targets:
-  SocialRewind:
+  Unslop:
     dependencies:REPLACE:
-      - package: RewindCore
+      - package: UnslopCore
     entitlements:REPLACE:
-      path: SocialRewind/SocialRewindPreview.entitlements
+      path: Unslop/UnslopPreview.entitlements
       properties:
         com.apple.security.application-groups:
-          - $(SR_APP_GROUP)
+          - $(UNSLOP_APP_GROUP)
     settings:
       base:
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) SR_NO_SCREEN_TIME
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) UNSLOP_NO_SCREEN_TIME

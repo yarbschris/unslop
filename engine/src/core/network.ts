@@ -18,9 +18,9 @@ function absolute(url: string | URL): string {
   }
 }
 
-const URL_KEY = Symbol("socialRewindUrl");
-const CACHE_KEY = Symbol("socialRewindCache");
-const RAW_KEY = Symbol("socialRewindRaw");
+const URL_KEY = Symbol("unslopUrl");
+const CACHE_KEY = Symbol("unslopCache");
+const RAW_KEY = Symbol("unslopRaw");
 
 interface TaggedXhr {
   [URL_KEY]?: string;

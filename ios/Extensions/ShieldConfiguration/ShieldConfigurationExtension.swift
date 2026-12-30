@@ -1,6 +1,6 @@
 import ManagedSettings
 import ManagedSettingsUI
-import RewindCore
+import UnslopCore
 import UIKit
 
 /// The screen iOS shows when the user opens a shielded app (e.g. Instagram).
@@ -54,17 +54,17 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             return policy.postModeSessionMinutes(for: platform, at: now)
         }
         let secondary = postMinutes.map { "Use \(name) for \($0) min" } ?? "Close"
-        let subtitle = ["Open \(name) in Social Rewind, without the parts you blocked.", note]
+        let subtitle = ["Open \(name) in Unslop, without the parts you blocked.", note]
             .compactMap { $0 }.joined(separator: " ")
         return ShieldConfiguration(
             backgroundBlurStyle: .systemThickMaterial,
             backgroundColor: .systemBackground,
             icon: Self.icon,
-            title: ShieldConfiguration.Label(text: "Locked by Social Rewind", color: .label),
+            title: ShieldConfiguration.Label(text: "Locked by Unslop", color: .label),
             subtitle: ShieldConfiguration.Label(
                 text: subtitle,
                 color: .secondaryLabel),
-            primaryButtonLabel: ShieldConfiguration.Label(text: "Open in Social Rewind", color: Self.buttonTextColor),
+            primaryButtonLabel: ShieldConfiguration.Label(text: "Open in Unslop", color: Self.buttonTextColor),
             primaryButtonBackgroundColor: Self.buttonColor,
             secondaryButtonLabel: ShieldConfiguration.Label(text: secondary, color: .label)
         )
@@ -91,12 +91,12 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
         // A platform's website (instagram.com in Safari): one layout, on a break or not. Seen on
         // device: Safari kept the pre-break lock screen through a break, even in a new tab and
         // after ShieldState's redraw (until Safari was quit), while the app's own lock screen did update. So nothing here
-        // may depend on the break. "Open in Social Rewind" asks for the PIN and takes a break, or
+        // may depend on the break. "Open in Unslop" asks for the PIN and takes a break, or
         // on a break opens the filtered view (`LockPolicy.shieldResponse`).
         if isWebsite, let platform {
             let hasPin = SharedStore().settingsPin != nil
             let breakNote = hasPin
-                ? " During a break, \(platform.displayName) opens in Social Rewind. A break needs your PIN."
+                ? " During a break, \(platform.displayName) opens in Unslop. A break needs your PIN."
                 : ""
             return ShieldConfiguration(
                 backgroundBlurStyle: .systemThickMaterial,
@@ -108,7 +108,7 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
                     color: .secondaryLabel),
                 primaryButtonLabel: ShieldConfiguration.Label(text: "Close", color: Self.buttonTextColor),
                 primaryButtonBackgroundColor: Self.buttonColor,
-                secondaryButtonLabel: hasPin ? ShieldConfiguration.Label(text: "Open in Social Rewind", color: .label) : nil)
+                secondaryButtonLabel: hasPin ? ShieldConfiguration.Label(text: "Open in Unslop", color: .label) : nil)
         }
         // On a break only the platforms' own apps are still shielded: their filtered view is open.
         // Close stays the primary button in every focus layout, as in the one below: iOS can keep
@@ -121,16 +121,16 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
                 icon: Self.icon,
                 title: ShieldConfiguration.Label(text: "Locked by \(session.name)", color: .label),
                 subtitle: ShieldConfiguration.Label(
-                    text: "On a break until \(LockCopy.moment(onBreak.end)). Open \(platform.displayName) in Social Rewind; the app itself stays locked until \(until).",
+                    text: "On a break until \(LockCopy.moment(onBreak.end)). Open \(platform.displayName) in Unslop; the app itself stays locked until \(until).",
                     color: .secondaryLabel),
                 primaryButtonLabel: ShieldConfiguration.Label(text: "Close", color: Self.buttonTextColor),
                 primaryButtonBackgroundColor: Self.buttonColor,
-                secondaryButtonLabel: ShieldConfiguration.Label(text: "Open in Social Rewind", color: .label))
+                secondaryButtonLabel: ShieldConfiguration.Label(text: "Open in Unslop", color: .label))
         }
         // Breaks need the settings PIN; without one, only Close.
         let canBreak = SharedStore().settingsPin != nil && onBreak == nil
         let breakNote = canBreak ? " A break needs your PIN." : ""
-        let subtitle = platform.map { "\(LockCopy.focus(session.label, until: session.end)). \($0.displayName) in Social Rewind is paused too.\(breakNote)" }
+        let subtitle = platform.map { "\(LockCopy.focus(session.label, until: session.end)). \($0.displayName) in Unslop is paused too.\(breakNote)" }
             ?? extraAppText(appName: appName, session: session, owners: owners) + breakNote
         return ShieldConfiguration(
             backgroundBlurStyle: .systemThickMaterial,

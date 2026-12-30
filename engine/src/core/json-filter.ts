@@ -53,8 +53,8 @@ const XSSI_PREFIXES = ["for (;;);", ")]}'\n", ")]}'"];
 // Integers above 2^53 (Instagram media/user pks) lose precision through
 // JSON.parse/stringify. Before parsing, wrap long integer literals (outside
 // strings) in a marker string; after stringifying, unwrap them byte-for-byte.
-const BIG_MARK = "\\u0000SRBIG:";
-const BIG_RESTORE = /"\\u0000SRBIG:(-?\d+)"/g;
+const BIG_MARK = "\\u0000UNSLOPBIG:";
+const BIG_RESTORE = /"\\u0000UNSLOPBIG:(-?\d+)"/g;
 
 export function protectBigInts(text: string): string {
   let out = "";
@@ -109,7 +109,7 @@ export function filterBody(text: string, predicates: Predicate[]): { text: strin
   }
 
   // Our marker could collide with a payload that already contains it; don't risk it.
-  if (body.includes("\\u0000SRBIG:")) return null;
+  if (body.includes("\\u0000UNSLOPBIG:")) return null;
 
   const tryOne = (chunk: string): { out: string; removed: number } | null => {
     let parsed: Json;

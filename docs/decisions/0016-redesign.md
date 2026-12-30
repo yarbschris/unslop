@@ -26,7 +26,7 @@
   - Each platform's app lock (picker, lock, unlock times, post mode) stays in that platform's settings, as the maintainer asked on 2026-12-01.
   - The Settings tab holds what's global: the PIN, notifications and automatic rule updates. Rule updates moved there from each platform's screen; the rules version still shows per platform.
 - **Stats:**
-  - `StatsSummary` (RewindCore, tested) computes the average, the change from the previous range, days under average, the streak, the lightest and heaviest days, and the busiest two hours.
+  - `StatsSummary` (UnslopCore, tested) computes the average, the change from the previous range, days under average, the streak, the lightest and heaviest days, and the busiest two hours.
   - History starts on the first recorded day.
   - Today is shown but left out of the average, the streak and the lightest and heaviest days.
   - The change figure compares posts per day on finished days with the whole previous range, and only appears once every day of that range has history.

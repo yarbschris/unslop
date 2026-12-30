@@ -3,7 +3,7 @@
 **Status:** accepted (2026-12-01). Plan: [plans/screen-time-controls.md](../plans/screen-time-controls.md).
 
 ## Context
-The roadmap first planned daily limits through Screen Time (`DeviceActivityEvent` thresholds). Screen Time measures apps by token. To count Social Rewind at all, the user would have to pick it in the app picker. Even then it would count all of Social Rewind's time, not Instagram's time in our browser. Shielding Social Rewind would also lock its own settings and PIN screen.
+The roadmap first planned daily limits through Screen Time (`DeviceActivityEvent` thresholds). Screen Time measures apps by token. To count Unslop at all, the user would have to pick it in the app picker. Even then it would count all of Unslop's time, not Instagram's time in our browser. Shielding Unslop would also lock its own settings and PIN screen.
 
 ## Decision
 - **The limit:** each platform gets an optional daily limit on its **filtered browser** (15 minutes to 3 hours, off by default). It's set in the platform's settings.

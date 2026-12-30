@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Archives Social Rewind, checks the signed app, and uploads it to App Store Connect.
+# Archives Unslop, checks the signed app, and uploads it to App Store Connect.
 #
 #   scripts/testflight.sh                       full app with Screen Time: archive, verify, upload
 #   scripts/testflight.sh --no-upload           same, but export the .ipa to build/testflight/export instead
@@ -15,7 +15,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:${PATH}"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$ROOT/build/testflight"
-ARCHIVE="$OUT/SocialRewind.xcarchive"
+ARCHIVE="$OUT/Unslop.xcarchive"
 UPLOAD=1
 PREVIEW=0
 for arg in "$@"; do
@@ -33,10 +33,10 @@ fi
 
 if [[ $PREVIEW == 1 ]]; then
   SPEC=project-preview.yml
-  PROJECT="$ROOT/ios/SocialRewindPreview.xcodeproj"
+  PROJECT="$ROOT/ios/UnslopPreview.xcodeproj"
 else
   SPEC=project.yml
-  PROJECT="$ROOT/ios/SocialRewind.xcodeproj"
+  PROJECT="$ROOT/ios/Unslop.xcodeproj"
 fi
 
 # Every upload needs a higher build number than the last. A timestamp always is.
@@ -50,7 +50,7 @@ mkdir -p "$OUT"
 echo "Archiving $([[ $PREVIEW == 1 ]] && echo "the preview" || echo "the full app"), build $BUILD_NUMBER…"
 xcodebuild archive \
   -project "$PROJECT" \
-  -scheme SocialRewind \
+  -scheme Unslop \
   -configuration Release \
   -destination 'generic/platform=iOS' \
   -archivePath "$ARCHIVE" \
@@ -58,14 +58,14 @@ xcodebuild archive \
   CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
   -quiet
 
-APP="$ARCHIVE/Products/Applications/SocialRewind.app"
+APP="$ARCHIVE/Products/Applications/Unslop.app"
 fail() { echo "$1" >&2; exit 1; }
 entitlements() { codesign -d --entitlements - --xml "$1" 2>/dev/null; }
 
 # Check the artifact, not the config.
 APP_ENTITLEMENTS="$(entitlements "$APP")"
 grep -q "application-groups" <<<"$APP_ENTITLEMENTS" || fail "The archived app lost its App Group entitlement."
-for file in Generated/social-rewind-page.js Generated/social-rewind-isolated.js PrivacyInfo.xcprivacy Assets.car \
+for file in Generated/unslop-page.js Generated/unslop-isolated.js PrivacyInfo.xcprivacy Assets.car \
             SpaceGrotesk-SemiBold.ttf SpaceGrotesk-Bold.ttf Inter-Regular.ttf Inter-Medium.ttf Inter-SemiBold.ttf; do
   [[ -e "$APP/$file" ]] || fail "The archived app is missing $file."
 done

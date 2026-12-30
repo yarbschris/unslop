@@ -3,8 +3,8 @@
 
 // Bundle ID prefix for the app and its extensions. Forks must change this, since
 // bundle IDs and App Groups are unique per Apple developer account.
-SR_BUNDLE_PREFIX = app.socialrewind
-SR_APP_GROUP = group.$(SR_BUNDLE_PREFIX)
+UNSLOP_BUNDLE_PREFIX = app.unslop
+UNSLOP_APP_GROUP = group.$(UNSLOP_BUNDLE_PREFIX)
 
 DEVELOPMENT_TEAM =
 

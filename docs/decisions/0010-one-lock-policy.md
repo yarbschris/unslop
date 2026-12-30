@@ -10,7 +10,7 @@ Two places used to decide which native apps were shielded:
 Unlock windows, post mode and sleep mode all change the shield over time, often while the app isn't running. With two deciders, a re-shield from either side would undo an unlock the other side knew about.
 
 ## Decision
-- **`LockPolicy`** (RewindCore, pure Swift, unit-tested) decides each platform's `LockStatus` at a given moment from the saved settings and the active `TemporaryUnlock`s.
+- **`LockPolicy`** (UnslopCore, pure Swift, unit-tested) decides each platform's `LockStatus` at a given moment from the saved settings and the active `TemporaryUnlock`s.
 - **Temporary unlocks** (sign-in now; post mode next) are saved in the App Group with their end dates.
 - **`ShieldState.apply`** is the only code that writes `ManagedSettingsStore`.
   - The app calls it after every change, on launch and whenever it becomes active.
@@ -19,6 +19,6 @@ Unlock windows, post mode and sleep mode all change the shield over time, often 
 - **The app is the only writer** of settings and unlocks. The extensions only read them.
 
 ## Consequences
-- The sign-in unlock now survives the app being killed. Returning to Social Rewind ends it on a cold launch too, not only after a background trip.
+- The sign-in unlock now survives the app being killed. Returning to Unslop ends it on a cold launch too, not only after a background trip.
 - The shield is written more often (on each return to the app). The write is cheap and idempotent.
 - Like the PIN's waits (ADR 0005), the policy trusts the device clock.

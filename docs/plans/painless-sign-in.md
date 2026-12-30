@@ -3,16 +3,16 @@
 **Status:** proposed (2026-11-26). Instagram first. The same approach should carry over to every Meta platform.
 
 ## Why it matters
-Signing in is the first thing a new user does, and the most likely place they give up. Meta's login checks are built for its own apps and Safari. Social Rewind breaks those assumptions twice:
+Signing in is the first thing a new user does, and the most likely place they give up. Meta's login checks are built for its own apps and Safari. Unslop breaks those assumptions twice:
 - Its web view is a new, unfamiliar browser: a fresh cookie jar and, until #22, a non-Safari user agent.
-- The one app Meta most wants you to approve the login in is the app Social Rewind has just locked, or that the user deleted.
+- The one app Meta most wants you to approve the login in is the app Unslop has just locked, or that the user deleted.
 
 Seen on a real account: Meta offered only "approve in the Instagram app", even with the app deleted, and no other option.
 
-No screen-time app we know of handles this well. Doing it well is a reason to pick Social Rewind.
+No screen-time app we know of handles this well. Doing it well is a reason to pick Unslop.
 
 ## Principles
-- **Never touch credentials.** The user types into Instagram's own page, or Apple's Passwords AutoFill fills it. Social Rewind doesn't read, store or relay passwords or codes.
+- **Never touch credentials.** The user types into Instagram's own page, or Apple's Passwords AutoFill fills it. Unslop doesn't read, store or relay passwords or codes.
 - **Sign in once, stay signed in.** The per-platform persistent `WKWebsiteDataStore` is never cleared without asking, and the user agent is stable. A sign-in should last months.
 - **Never strand the user.** Every dead end has a way out inside the app that doesn't need them to know about Locked apps or the PIN.
 - **Stay within the constraints.** No analytics, no backend, no Meta private APIs, nothing leaves the device.

@@ -1,7 +1,7 @@
 import DeviceActivity
 import Foundation
 
-/// Wakes at the start and end of every Social Rewind activity (sign-in backstops, and later unlock
+/// Wakes at the start and end of every Unslop activity (sign-in backstops, and later unlock
 /// windows, post mode and sleep) and re-evaluates the shield from what's saved in the App Group.
 /// Which activity fired doesn't matter: `LockPolicy` decides from the time and the saved state, so a
 /// missed or late event can't leave the wrong apps shielded.

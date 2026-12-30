@@ -33,20 +33,20 @@ jobs:
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
 
-  rewindcore:
-    name: RewindCore tests
+  unslopcore:
+    name: UnslopCore tests
     needs: changes
     if: needs.changes.outputs.run == 'true'
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: swift test
-        working-directory: ios/Packages/RewindCore
+        working-directory: ios/Packages/UnslopCore
         run: swift test
 
   build:
     name: Build app (simulator, unsigned)
-    needs: [changes, rewindcore]
+    needs: [changes, unslopcore]
     if: needs.changes.outputs.run == 'true'
     runs-on: macos-15
     steps:
@@ -67,8 +67,8 @@ jobs:
         working-directory: ios
         run: |
           xcodebuild build \
-            -project SocialRewind.xcodeproj \
-            -scheme SocialRewind \
+            -project Unslop.xcodeproj \
+            -scheme Unslop \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO
 
@@ -76,12 +76,12 @@ jobs:
   # skipped because the PR didn't touch what it tests (docs-only PRs).
   ok:
     name: iOS OK
-    needs: [changes, rewindcore, build]
+    needs: [changes, unslopcore, build]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - run: |
           check() { case "$2" in success|skipped) echo "$1: $2" ;; *) echo "::error::$1: $2"; exit 1 ;; esac; }
           [ "${{ needs.changes.result }}" = success ] || { echo "::error::change detection failed"; exit 1; }
-          check "rewindcore" "${{ needs.rewindcore.result }}"
+          check "unslopcore" "${{ needs.unslopcore.result }}"
           check "build" "${{ needs.build.result }}"

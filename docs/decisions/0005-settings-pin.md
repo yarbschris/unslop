@@ -10,7 +10,7 @@ Filters only help if loosening them takes more than an impulse. Two ways around 
 ## Decision
 - **No settings in the filtered view.** Filters, modes and wellbeing options change from Home only.
 - **An optional settings PIN** (4–6 digits, separate from the phone's passcode). The user sets it, or a friend sets it for them.
-- **Only loosening asks for the PIN.** Making things stricter never does. `RewindCore.Loosening` defines what counts:
+- **Only loosening asks for the PIN.** Making things stricter never does. `UnslopCore.Loosening` defines what counts:
   - turning a filter off;
   - leaving a mode such as DMs only, including switching straight to another mode;
   - turning off grayscale or the post counter;

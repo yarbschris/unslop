@@ -16,7 +16,7 @@ This runs the filter engine on instagram.com in desktop Safari, using Instagram'
    - `pnpm lab -- --hide`: actually hide instead of outlining
 2. Reload Instagram, open **Develop → Show JavaScript Console**, paste, and press Return.
 3. Scroll the feed and open stories, a post, DMs and saved posts. Elements the filter would hide get a **dashed red outline** and are faded.
-4. Run `SocialRewindLab.report()` in the console. It prints:
+4. Run `UnslopLab.report()` in the console. It prints:
    - **style sheet applied:** if this says **NO**, Instagram's Content-Security-Policy is blocking our injected CSS. That's important for the app too. Report it.
    - **username detected:** checks the identity rule used for Saved-only mode
    - **a table of every rule**, with how many elements it matches right now

@@ -1,11 +1,11 @@
 // Draws the 1024×1024 app icon, the "Frame" mark: crop marks around two rounded rewind chevrons, in
 // cream on the app's blue. The same shapes as ios/Shared/BrandMark.swift; keep the two in step.
 // Run from the repo root:  swift scripts/make-app-icon.swift
-// Writes ios/SocialRewind/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png (opaque, no alpha).
+// Writes ios/Unslop/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png (opaque, no alpha).
 import AppKit
 
 let size = 1024
-let out = "ios/SocialRewind/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+let out = "ios/Unslop/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 
 func color(_ hex: UInt32) -> CGColor {
     CGColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,

@@ -5,7 +5,7 @@ import { send } from "./bridge";
 export const HIDDEN_ATTR = "data-sr-hidden";
 export const PATH_ATTR = "data-sr-path";
 export const COLLAPSE_ATTR = "data-sr-collapse";
-const STYLE_ID = "social-rewind-style";
+const STYLE_ID = "unslop-style";
 
 export interface DomOptions {
   debug: boolean;
@@ -48,7 +48,7 @@ export function buildCss(rules: ActiveRules, opts: DomOptions, onError: (m: stri
       continue;
     }
     lines.push(`${rule} { ${hide} }`);
-    if (opts.debug && isValidSelector(`${rule}::before`)) lines.push(`${rule}::before { content: "SR ${id}" !important; ${label} }`);
+    if (opts.debug && isValidSelector(`${rule}::before`)) lines.push(`${rule}::before { content: "Unslop ${id}" !important; ${label} }`);
   }
   lines.push(`[${HIDDEN_ATTR}] { ${hide} }`);
   // Collapsed: still in the layout (so "load more" observers fire as it passes), but 0px and inert.
@@ -59,7 +59,7 @@ export function buildCss(rules: ActiveRules, opts: DomOptions, onError: (m: stri
         " opacity: 0 !important; pointer-events: none !important; }",
     );
   }
-  if (opts.debug) lines.push(`[${HIDDEN_ATTR}]::before { content: "SR " attr(${HIDDEN_ATTR}) !important; ${label} }`);
+  if (opts.debug) lines.push(`[${HIDDEN_ATTR}]::before { content: "Unslop " attr(${HIDDEN_ATTR}) !important; ${label} }`);
   if (opts.grayscale) lines.push("html { filter: grayscale(1) !important; }");
   return lines.join("\n");
 }

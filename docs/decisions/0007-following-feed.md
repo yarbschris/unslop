@@ -3,10 +3,10 @@
 **Status:** accepted (2026-11-27). Amended by [0008](0008-stories-view.md): a Stories view brings back the stories this feed lacks.
 
 ## Context
-Instagram's main feed is mostly suggested posts and reels. With Block suggested posts and Hide reels on (both default), almost every item was hidden, so the feed trickled in one post at a time (seen on device). Instagram also has a Following feed at `/?variant=following`: only accounts you follow, newest first. It exists on mobile web and scrolls smoothly in Social Rewind (checked on device by switching to it manually).
+Instagram's main feed is mostly suggested posts and reels. With Block suggested posts and Hide reels on (both default), almost every item was hidden, so the feed trickled in one post at a time (seen on device). Instagram also has a Following feed at `/?variant=following`: only accounts you follow, newest first. It exists on mobile web and scrolls smoothly in Unslop (checked on device by switching to it manually).
 
 ## Decision
-- While **Block suggested posts** is on, Social Rewind opens Instagram on the Following feed, and `/` redirects there unless the query already asks for Following or Favorites.
+- While **Block suggested posts** is on, Unslop opens Instagram on the Following feed, and `/` redirects there unless the query already asks for Following or Favorites.
 - Route rules gain two declarative fields (engine 4):
   - `search`: a regex the query must also match.
   - `navigateInApp`: follow the redirect on in-app navigation instead of staying put, so the Home button lands on Following. That's one step back if Following was the previous page, otherwise a load.

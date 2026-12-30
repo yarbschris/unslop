@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/yarbschris/social-rewind/rules/schema/rule-pack.schema.json",
-  "title": "Social Rewind rule pack",
+  "$id": "https://github.com/yarbschris/unslop/rules/schema/rule-pack.schema.json",
+  "title": "Unslop rule pack",
   "description": "Declarative filter rules for one platform. Data only: no code, no hosts.",
   "type": "object",
   "required": [
