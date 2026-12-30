@@ -57,7 +57,7 @@ struct UnslopShortcuts: AppShortcutsProvider {
                 "\(.applicationName) my \(\.$platform)",
             ],
             shortTitle: "Open",
-            systemImageName: "arrow.counterclockwise"
+            systemImageName: "viewfinder"
         )
     }
 }

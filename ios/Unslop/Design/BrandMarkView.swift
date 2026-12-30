@@ -12,10 +12,7 @@ struct BrandMarkView: View {
             let shading = GraphicsContext.Shading.color(color)
             context.stroke(Path(BrandMark.corners(scale: s, origin: origin)), with: shading,
                            style: StrokeStyle(lineWidth: BrandMark.cornerStroke * s, lineCap: .round, lineJoin: .round))
-            let chevrons = Path(BrandMark.chevrons(scale: s, origin: origin))
-            context.fill(chevrons, with: shading)
-            context.stroke(chevrons, with: shading,
-                           style: StrokeStyle(lineWidth: BrandMark.chevronRounding * s, lineCap: .round, lineJoin: .round))
+            context.fill(Path(BrandMark.dot(scale: s, origin: origin)), with: shading)
         }
         .accessibilityHidden(true)
     }
