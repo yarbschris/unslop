@@ -22,7 +22,7 @@ pnpm build           # add -- --minify for release
 Native wraps **each** bundle so the config is a closure variable, never a global:
 
 ```js
-(function(){ "use strict"; const __SR_CONFIG__ = { platform, settings, rules, username?, debug?, experimental? }; /* bundle */ })();
+(function(){ "use strict"; const __UNSLOP_CONFIG__ = { platform, settings, rules, username?, debug?, experimental? }; /* bundle */ })();
 ```
 
 - **Live updates** (CSS/DOM only): `Unslop.update(settings)`, evaluated *in the isolated world*. Changes to mode, routes or network settings, or a newly learned username, need a web view reload so the page bundle gets a new config.

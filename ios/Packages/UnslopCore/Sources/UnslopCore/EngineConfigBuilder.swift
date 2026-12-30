@@ -25,7 +25,7 @@ public struct EngineConfig: Sendable {
 /// so the page's own scripts can't read or change it (see the two-world split in
 /// docs/architecture.md):
 ///
-///     (function(){"use strict";const __SR_CONFIG__ = {...};
+///     (function(){"use strict";const __UNSLOP_CONFIG__ = {...};
 ///     <bundle source>
 ///     })();
 public enum EngineConfigBuilder {
@@ -38,10 +38,10 @@ public enum EngineConfigBuilder {
     public static let pageBundleName = "unslop-page"
     public static let isolatedBundleName = "unslop-isolated"
 
-    /// Wraps one engine bundle so that it sees `__SR_CONFIG__` as a closure constant.
+    /// Wraps one engine bundle so that it sees `__UNSLOP_CONFIG__` as a closure constant.
     public static func wrap(bundleSource: String, config: EngineConfig) throws -> String {
         let json = try configJSON(config)
-        return "(function(){\"use strict\";const __SR_CONFIG__ = \(json);\n\(bundleSource)\n})();"
+        return "(function(){\"use strict\";const __UNSLOP_CONFIG__ = \(json);\n\(bundleSource)\n})();"
     }
 
     /// The config object as JSON text, escaped for embedding in script source.

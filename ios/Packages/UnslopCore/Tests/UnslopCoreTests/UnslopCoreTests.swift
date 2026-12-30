@@ -262,10 +262,10 @@ private func pack(revision: Int = 1, minEngine: Int = 1, platform: String = "ins
 
     @Test func wrapsBundleInClosureWithConfigConstant() throws {
         let loaded = try LoadedRulePack(data: try instagramPackData())
-        let wrapped = try EngineConfigBuilder.wrap(bundleSource: "console.log(__SR_CONFIG__.platform);",
+        let wrapped = try EngineConfigBuilder.wrap(bundleSource: "console.log(__UNSLOP_CONFIG__.platform);",
                                                    config: config(loaded))
-        #expect(wrapped.hasPrefix("(function(){\"use strict\";const __SR_CONFIG__ = {"))
-        #expect(wrapped.contains("};\nconsole.log(__SR_CONFIG__.platform);\n})();"))
+        #expect(wrapped.hasPrefix("(function(){\"use strict\";const __UNSLOP_CONFIG__ = {"))
+        #expect(wrapped.contains("};\nconsole.log(__UNSLOP_CONFIG__.platform);\n})();"))
         #expect(wrapped.hasSuffix("\n})();"))
         #expect(!wrapped.contains("window.__UNSLOP_CONFIG__"))
     }

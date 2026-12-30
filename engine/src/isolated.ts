@@ -6,7 +6,7 @@
 import { startIsolated, type PublicApi } from "./core/engine";
 import type { EngineConfig } from "./core/types";
 
-declare const __SR_CONFIG__: EngineConfig | undefined;
+declare const __UNSLOP_CONFIG__: EngineConfig | undefined;
 
 declare global {
   interface Window {
@@ -17,7 +17,7 @@ declare global {
 (() => {
   if (window.top !== window) return;
   if ("Unslop" in window) return; // already running
-  if (typeof __SR_CONFIG__ === "undefined") return;
-  const api = startIsolated(__SR_CONFIG__);
+  if (typeof __UNSLOP_CONFIG__ === "undefined") return;
+  const api = startIsolated(__UNSLOP_CONFIG__);
   Object.defineProperty(window, "Unslop", { value: api, writable: false, configurable: false });
 })();

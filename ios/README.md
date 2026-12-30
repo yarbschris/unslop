@@ -66,7 +66,7 @@ If `app.unslop` isn't registered to your team, set `UNSLOP_BUNDLE_PREFIX` in `Lo
 1. The user opens Instagram and sees the shield. Tapping **Open in Unslop** makes the ShieldAction extension record a `ShieldHandoff` and ask the system to open Unslop (`openParentalControlsApp`, where iOS supports it), which then opens Instagram. On iOS versions without that response, it posts a notification that opens `unslop://open/instagram` instead ([ADR 0009](../docs/decisions/0009-shield-opens-the-app.md)). A Home Screen shortcut, Siri or Spotlight runs `OpenPlatformIntent` instead, which opens the same link ([ADR 0007](../docs/decisions/0007-home-screen-shortcuts-via-app-intents.md)).
 2. `PlatformBrowserView` creates a `WKWebView` with:
    - a persistent, per-platform `WKWebsiteDataStore(forIdentifier:)`;
-   - **two** document-start user scripts, each wrapped as `(function(){"use strict";const __SR_CONFIG__ = {...};<bundle>})();` by `EngineConfigBuilder.wrap`, so there's no global for the page to read:
+   - **two** document-start user scripts, each wrapped as `(function(){"use strict";const __UNSLOP_CONFIG__ = {...};<bundle>})();` by `EngineConfigBuilder.wrap`, so there's no global for the page to read:
      - `unslop-page.js` in the `.page` world (history + fetch/XHR patches);
      - `unslop-isolated.js` in `WKContentWorld.world(name: "Unslop")` (CSS/DOM filter, counter, bridge);
    - the `unslop` message handler, registered **only in the isolated world**.

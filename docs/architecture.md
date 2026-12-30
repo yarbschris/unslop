@@ -39,7 +39,7 @@ Two bundles, both injected at document start (see [ADR 0004](decisions/0004-two-
 
 The two worlds share only the DOM. The page bundle writes `html[data-sr-path]` (for route-scoped CSS) and `html[data-sr-event]` (route-blocked and error events, which the isolated bundle sanitizes and forwards).
 
-Native wraps each bundle as `(function(){ const __SR_CONFIG__ = {...}; <bundle> })()`, so the config (settings, rule pack, username) is never a global the page can read.
+Native wraps each bundle as `(function(){ const __UNSLOP_CONFIG__ = {...}; <bundle> })()`, so the config (settings, rule pack, username) is never a global the page can read.
 
 | Layer | Module | World | Purpose |
 |---|---|---|---|

@@ -349,7 +349,7 @@ function labRuntime(config, KNOWN_SEGMENTS) {
 export async function makeSnippet(pack, opts = {}) {
   const [page, isolated] = await Promise.all([bundle("src/page.ts"), bundle("src/isolated.ts")]);
   const cfg = JSON.stringify(labConfig(pack, opts)).replaceAll("<", "\\u003c");
-  const wrap = (src) => `(function(){"use strict";const __SR_CONFIG__ = ${cfg};\n${src}\n})();`;
+  const wrap = (src) => `(function(){"use strict";const __UNSLOP_CONFIG__ = ${cfg};\n${src}\n})();`;
   return `/* Unslop lab snippet. Paste into Safari's console on instagram.com. */
 (function(){
   if (window.__unslopLab) { console.warn("[Unslop lab] already loaded. Reload the page to run it again."); return; }

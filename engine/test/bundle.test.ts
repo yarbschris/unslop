@@ -20,8 +20,8 @@ describe("bundles", () => {
     const page = await bundle("src/page.ts");
     expect(page).not.toMatch(/messageHandlers|UnslopAndroid/);
     expect(page).not.toMatch(/defineProperty\(window/);
-    expect(page).not.toMatch(/window\.Unslop|__UNSLOP_CONFIG__/);
-    expect(page).toContain("__SR_CONFIG__");
+    expect(page).not.toMatch(/window\.Unslop|window\.__UNSLOP_CONFIG__/);
+    expect(page).toContain("__UNSLOP_CONFIG__");
   });
 
   it("isolated bundle contains the bridge and the DOM filter", async () => {
@@ -35,7 +35,7 @@ describe("bundles", () => {
     const page = await bundle("src/page.ts");
     // No config → no-op, and nothing leaks into globals.
     const before = Object.keys(globalThis).length;
-    new Function(`(function(){"use strict";const __SR_CONFIG__ = undefined;\n${page}\n})();`)();
+    new Function(`(function(){"use strict";const __UNSLOP_CONFIG__ = undefined;\n${page}\n})();`)();
     expect(Object.keys(globalThis).length).toBe(before);
   });
 });
